@@ -16,8 +16,8 @@ void removable(int i) {
     if (!tree[i].alive) return;
     int s = tree[i].pre, t = tree[i].next;
     if (tree[i].c - tree[i].h >= tree[s].c || tree[i].c + tree[i].h <= tree[t].c) {
-        tree[i].alive = 0; // Mark the tree as removed
-        Q.push(i); // Insert into queue of removed trees
+        tree[i].alive = 0;
+        Q.push(i);
         tree[s].next = t; // Remove from linked list
         tree[t].pre = s; 
     }

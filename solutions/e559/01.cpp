@@ -25,9 +25,9 @@ signed main() {
         vector<int> dp(M + 1, false);
         dp[0] = true;
 
-        // The fix is to update dp in reverse order
-        for (int j = 0; j < w.size(); j++) { // Fixed
-            for (int i = M; i >= w[j]; i--) { // Fixed
+        // Descending sums keep each bag from being counted twice.
+        for (int j = 0; j < w.size(); j++) {
+            for (int i = M; i >= w[j]; i--) {
                 dp[i] = dp[i] || dp[i - w[j]];
             }
         }

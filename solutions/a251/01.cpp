@@ -15,8 +15,6 @@ int main()
             s[i]=s[i-4] + s[i-1]; 
         sort(s,s+a);
         
-        //for(int i=0;i<a;i++)
-           // cout<<s[i]<<"*";
         cout<<s[(a/2)];
         cout<<endl;
     }

@@ -2,10 +2,10 @@
 using namespace std;
 int m,n,k,ans=0;    //0(x-1,y) 1(x,y+1) 2(x+1,y+1) 3(x+1,y) 4(x,y-1) 5(x-1,y-1)
 char a[20][20],b[100];  // a stores the hive and b records the cells visited
-int op[100];    // op stores the commands
+int op[100];
 
 void f(){
-    int x=m-1,y=0;  // Current position
+    int x=m-1,y=0;
     for(int i=0;i<k;i++){
         switch (op[i]){
             case 0:                              
@@ -43,10 +43,10 @@ void f(){
 void kind(){
     char d[k];
     for(int i=0;i<k;i++)
-            d[i]=b[i];      // Copy the array
+            d[i]=b[i];
 
     for(int i=0;i<k;i++){
-        int r=0;  // Track the count
+        int r=0;
         for(int j=0;j<k;j++)
             if(d[j]==b[i]){
                 r=1;
@@ -60,9 +60,9 @@ int main(){
     cin>>m>>n>>k;
     for(int i=0;i<m;i++)
         for(int j=0;j<n;j++)
-            cin>>a[i][j];       // Read the hive layout
+            cin>>a[i][j];
     for(int i=0;i<k;i++)
-        cin>>op[i];             // Read the commands
+        cin>>op[i];
         
     f();
     for(int i=0;i<k+1;i++)

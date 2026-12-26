@@ -7,18 +7,16 @@ int main() {
     vector<int> dp(k + 1, 0);
     vector<int> w(n), c(n);
     
-    // Read the weights and values
     for (auto &s : w) cin >> s;
     for (auto &s : c) cin >> s;
     
-    // Update the dynamic programming table
+    // Scan capacities backwards so each item is used at most once.
     for (int i = 0; i < n; i++) {
         for (int j = k; j >= w[i]; j--) {
             dp[j] = max(dp[j], dp[j - w[i]] + c[i]);
         }
     }
     
-    // Print the result
     cout << dp[k] << endl;
     return 0;
 }

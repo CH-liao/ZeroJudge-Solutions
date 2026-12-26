@@ -24,13 +24,13 @@ int main(){
         }
 		
         t = "";
-        for(char c : dq) t += c; // Update t
+        for(char c : dq) t += c;
 
-        if(one % 2 == 1) { // Reverse the string
+        if(one % 2 == 1) { // Swap the halves, keeping the middle character in place.
             if(m % 2){
 	        string f = t.substr(0, m/2); 
                 string s = t.substr(m/2+1, m/2);
-	        string mid = t.substr(m/2, 1); // Handle the middle character separately for odd lengths
+	        string mid = t.substr(m/2, 1);
 	        t = s + mid + f;
 	    } else {
 	        string f = t.substr(0, m/2);

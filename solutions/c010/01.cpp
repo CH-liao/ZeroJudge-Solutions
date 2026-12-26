@@ -11,7 +11,6 @@ int main()
 		if(v.empty()) v.push_back(n);
 		else
 		{
-			//int pos=-v.begin();
 			v.insert(lower_bound(v.begin(),v.end(),n),n);
 		}
 		if(v.size()%2)

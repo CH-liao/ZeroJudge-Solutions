@@ -1,50 +1,49 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-const int N = 1002; // Maximum maze size
+const int N = 1002;
 
-int n, m; // Number of rows and columns
-char MAP[N][N]; // Maze grid
-int dir[4][2] = { {1, 0}, {-1, 0}, {0, -1}, {0, 1} }; // Four directions (down, up, left, right)
-queue<pair<int, int>> person; // Queue of positions the person can reach
-queue<pair<int, int>> fire; // Queue of burning cells
-int burn[N][N]; // Time when the fire reaches each cell
-int times[N][N]; // Time when the person reaches each cell
-bool escape; // Whether the person escaped
-int ans; // Time needed to escape
+int n, m;
+char MAP[N][N];
+int dir[4][2] = { {1, 0}, {-1, 0}, {0, -1}, {0, 1} };
+queue<pair<int, int>> person;
+queue<pair<int, int>> fire;
+int burn[N][N]; // Earliest fire arrival, or -1 if the cell never burns.
+int times[N][N]; // Earliest arrival from J, or -1 if unvisited.
+bool escape;
+int ans;
 
-// Check whether (x, y) is inside the maze
 inline bool in(int x, int y)
 {
     return x >= 1 && x <= n && y >= 1 && y <= m;
 }
 
-// BFS for the spread of fire
+// All fires start at time 0, so they share one BFS queue.
 void BFS_fire()
 {
-    while(!fire.empty()) fire.pop(); // Clear the fire queue
+    while(!fire.empty()) fire.pop();
 
     for(int i = 1; i <= n; i++)
     {
         for(int j = 1; j <= m; j++)
         {
-            if(MAP[i][j] == 'F') // Locate the starting fires
+            if(MAP[i][j] == 'F')
             {
                 fire.push({i, j});
-                burn[i][j] = 0; // Fire starts here at time 0
+                burn[i][j] = 0;
             }
             else
             {
-                burn[i][j] = -1; // Initialize the arrival time to -1 elsewhere
+                burn[i][j] = -1;
             }
         }
     }
 
-    pair<int, int> cur, next; // cur is the current cell and next is the next cell
+    pair<int, int> cur, next;
 
     while(!fire.empty())
     {
-        cur = fire.front(); // Get the current burning cell
+        cur = fire.front();
         fire.pop();
 
         for(int d = 0; d < 4; d++)
@@ -52,44 +51,43 @@ void BFS_fire()
             next.first = cur.first + dir[d][0];
             next.second = cur.second + dir[d][1];
 
-            if(in(next.first, next.second) && MAP[next.first][next.second] != '#') // If the next cell is inside the maze and is not a wall
+            if(in(next.first, next.second) && MAP[next.first][next.second] != '#')
             {
-                if(burn[next.first][next.second] == -1) // If the fire has not reached it yet
+                if(burn[next.first][next.second] == -1)
                 {
-                    burn[next.first][next.second] = burn[cur.first][cur.second] + 1; // Record when the fire reaches the next cell
-                    fire.push(next); // Add the next cell to the fire queue
+                    burn[next.first][next.second] = burn[cur.first][cur.second] + 1;
+                    fire.push(next);
                 }
             }
         }
     }
 }
 
-// BFS for the person's movement
 void BFS_person()
 {
-    while(!person.empty()) person.pop(); // Clear the person's queue
+    while(!person.empty()) person.pop();
 
     for(int i = 1; i <= n; i++)
     {
         for(int j = 1; j <= m; j++)
         {
-            if(MAP[i][j] == 'J') // Find the person's starting position
+            if(MAP[i][j] == 'J')
             {
                 person.push({i, j});
-                times[i][j] = 0; // The person starts here at time 0
+                times[i][j] = 0;
             }
             else
             {
-                times[i][j] = -1; // Initialize the arrival time to -1 elsewhere
+                times[i][j] = -1;
             }
         }
     }
 
-    pair<int, int> cur, next; // cur is the current cell and next is the next cell
+    pair<int, int> cur, next;
 
     while(!person.empty())
     {
-        cur = person.front(); // Get the person's current position
+        cur = person.front();
         person.pop();
 
         for(int d = 0; d < 4; d++)
@@ -97,20 +95,20 @@ void BFS_person()
             next.first = cur.first + dir[d][0];
             next.second = cur.second + dir[d][1];
 
-            if(!in(next.first, next.second)) // Stepping outside the maze means the person has escaped
+            if(!in(next.first, next.second)) // The last step out of the maze takes one more minute.
             {
                 escape = true;
-                ans = times[cur.first][cur.second] + 1; // Record the escape time
+                ans = times[cur.first][cur.second] + 1;
                 return;
             }
 
+            // Arriving at the same time as the fire is too late.
             if(MAP[next.first][next.second] != '#' && (burn[next.first][next.second] == -1 || times[cur.first][cur.second] + 1 < burn[next.first][next.second]))
             {
-                // The next cell must be open and either safe from fire or reachable before it burns
                 if(times[next.first][next.second] == -1)
                 {
-                    times[next.first][next.second] = times[cur.first][cur.second] + 1; // Record when the person reaches the next cell
-                    person.push(next); // Add the next cell to the person's queue
+                    times[next.first][next.second] = times[cur.first][cur.second] + 1;
+                    person.push(next);
                 }
             }
         }
@@ -121,22 +119,22 @@ int main()
 {
     int testcases;
 
-    cin >> testcases; // Read the number of test cases
+    cin >> testcases;
     while(testcases--)
     {
-        cin >> n >> m; // Read the maze dimensions
+        cin >> n >> m;
 
         for(int i = 1; i <= n; i++)
-            cin >> (MAP[i] + 1); // Read the maze
+            cin >> (MAP[i] + 1);
 
-        escape = false; // Reset the escape flag
-        BFS_fire(); // Run BFS to simulate the spread of fire
-        BFS_person(); // Run BFS to find the person's escape route
+        escape = false;
+        BFS_fire();
+        BFS_person();
 
         if(escape)
-            cout << ans << endl; // If the person escaped, print the escape time
+            cout << ans << endl;
         else
-            cout << "IMPOSSIBLE" << endl; // Otherwise, print "IMPOSSIBLE"
+            cout << "IMPOSSIBLE" << endl;
     }
 
     return 0;

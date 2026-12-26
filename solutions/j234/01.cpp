@@ -9,14 +9,12 @@ int main() {
     cin >> n >> m;
     map<string, int> M;
 
-    // Read and count the first set of strings
     for (int i = 0; i < n; i++) {
         string s;
         cin >> s;
         M[s]++;
     }
 
-    // Process the second set of strings
     for (int i = 0; i < m; i++) {
         string s;
         cin >> s;
@@ -25,7 +23,6 @@ int main() {
         }
     }
 
-    // Count the strings with nonzero frequencies
     int count = 0;
     for (const auto& entry : M) {
         if (entry.second != 0) {

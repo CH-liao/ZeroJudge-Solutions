@@ -13,7 +13,6 @@ int main() {
         cin >> fruits[i];
     }
 
-    // Store the weights of fruit piles in a min-heap (priority queue)
     priority_queue<int, vector<int>, greater<int>> minHeap(fruits.begin(), fruits.end());
 
     long long totalCost = 0;

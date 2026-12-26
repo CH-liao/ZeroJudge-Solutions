@@ -26,11 +26,9 @@ signed main() {
         g[b].push_back(a);
     }
 
-    // First DFS: find the node farthest from 0
+    // The first DFS finds an endpoint of a diameter.
     dfs(0, -1, 0);
-    // Reset the maximum depth
     md = -1;
-    // Second DFS: find the greatest distance from mi
     dfs(mi, -1, 0);
     cout << md << '\n';
 }

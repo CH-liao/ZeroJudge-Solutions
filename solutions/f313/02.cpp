@@ -13,7 +13,7 @@ void f()
 			else
 				reduce[i][j] = MAP[i][j] / k;
 		}
-	}  // The loop above records how many people will leave.
+	}
 	
 	// For each neighboring city, subtract those leaving and add those arriving.
 	for(int i=0 ; i<R ; i++){
@@ -51,7 +51,6 @@ int main()
 			
 	while(m --)
 		f();
-	// Find the maximum and minimum
 	int mx = INT32_MIN;
 	int mn = INT32_MAX;
 	for(int i=0 ; i<R ; i++){

@@ -3,7 +3,7 @@ using namespace std;
 
 int m , n;
 vector<vector<char> > M (101,vector<char>(101));
-vector<vector<bool> > ch (101 , vector<bool>(101 , 0));//check
+vector<vector<bool> > ch (101 , vector<bool>(101 , 0));
 const int dx[] = {0 , 1 , 0 , -1 , 1 , -1 , 1 , -1};
 const int dy[] = {1 , 0 , -1 , 0 , 1 , 1 , -1 , -1};
 

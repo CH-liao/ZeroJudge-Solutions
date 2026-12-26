@@ -18,7 +18,7 @@ void add(int x , int y)
 			}
 			break;	
 		}	
-	}// Connect downward
+	}
 	for(int i=x-1 ; i>=0 ; i--){
 		if(MAP[i][y] == '@')
 		{  
@@ -30,7 +30,7 @@ void add(int x , int y)
 			}
 			break;	
 		}	
-	}// Connect upward
+	}
 	for(int i=y+1 ; i<n ; i++){
 		if(MAP[x][i] == '@')
 		{
@@ -42,7 +42,7 @@ void add(int x , int y)
 			}
 			break;	
 		}
-	}// Connect to the right
+	}
 	for(int i=y-1 ; i>=0 ; i--){
 		if(MAP[x][i] == '@')
 		{
@@ -54,7 +54,7 @@ void add(int x , int y)
 			}
 			break;	
 		}
-	}// Connect to the left
+	}
 } 
 
 void remove(int x , int y)
@@ -70,7 +70,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}	
-	}// Connect downward
+	}
 	for(int i=x-1 ; i>=0 ; i--){
 		if(MAP[i][y] == '@')
 		{  
@@ -82,7 +82,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}	
-	}// Connect upward
+	}
 	for(int i=y+1 ; i<n ; i++){
 		if(MAP[x][i] == '@')
 		{
@@ -94,7 +94,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}
-	}// Connect to the right
+	}
 	for(int i=y-1 ; i>=0 ; i--){
 		if(MAP[x][i] == '@')
 		{
@@ -106,7 +106,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}
-	}// Connect to the left
+	}
 }
 
 int total()		

@@ -2,7 +2,7 @@
 using namespace std;
 
 int ans = 0; // Total runs
-int base[4] = {0, 0, 0, 0}; // Initialize the bases
+int base[4] = {0, 0, 0, 0};
 
 int convert(string s) {
     if (s == "1B") return 1;
@@ -12,7 +12,7 @@ int convert(string s) {
     if (s == "FO") return 0;
     if (s == "SO") return 0;
     if (s == "HR") return 4;
-    return -1; // Return -1 to signal an unrecognized input
+    return -1; // Unrecognized play
 }
 
 void HR() {
@@ -43,8 +43,8 @@ void R(int c) {
 int main() {
     int player = 9;
     int times[10]; // Number of plate appearances
-    vector<vector<int>> op(10); // Use a vector to store each player's batting results
-    memset(base, 0, sizeof(base)); // Set all bases to zero
+    vector<vector<int>> op(10); // Batting results for each player
+    memset(base, 0, sizeof(base));
 
     for (int i = 1; i <= 9; i++) {
         cin >> times[i];
@@ -68,7 +68,7 @@ int main() {
                     case 0:
                         sum++;
                         if (sum % 3 == 0) {
-                            // Clear the bases
+                            // Three outs end the half-inning.
                             memset(base, 0, sizeof(base));
                         }
                         break;
@@ -81,7 +81,7 @@ int main() {
                         R(op[i][p]);
                         break;
                     case -1:
-                        continue; // Skip invalid values
+                        continue;
                 }
             }
         }

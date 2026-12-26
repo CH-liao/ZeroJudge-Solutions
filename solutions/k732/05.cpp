@@ -24,7 +24,7 @@ int main() {
             }
             
             if(sum % 10 == a[i][j]) {
-                b.push_back(make_pair(i, j));  // Fix: use make_pair
+                b.push_back(make_pair(i, j));
                 ans++;
             }
         }
@@ -35,7 +35,7 @@ int main() {
     sort(b.begin(), b.end());
     
     for(const auto &s : b)
-        cout << s.first << " " << s.second << endl;  // Fix: use s.first and s.second
+        cout << s.first << " " << s.second << endl;
     
     return 0;
 }

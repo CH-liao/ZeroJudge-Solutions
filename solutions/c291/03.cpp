@@ -18,7 +18,7 @@ int main()
     for(int i=0;i<N;i++){
         cin>>fri[i];
         use[i]=0;
-    }  // Initialize fri and use
+    }
     
     for(int i=0;i<N;i++){
         if(use[i]==0){

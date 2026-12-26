@@ -7,17 +7,14 @@ int main() {
     cin >> n >> m;
     int a[n][m], b[n][m];
 
-    // Initialize array b to zero
     memset(b, 0, sizeof(b));
 
-    // Read the map
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> a[i][j];
         }
     }
 
-    // Find the starting position
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             if (a[i][j] < mn) {
@@ -30,7 +27,6 @@ int main() {
     ans += a[x][y];
     b[x][y] = 1;
 
-    // Move the robot
     while (true) {
         int c[4] = {10000000, 10000000, 10000000, 10000000};
         int z = 0;

@@ -9,7 +9,7 @@ int main()
 	{
 		int da[12]; // Problems written each month
 		int te[12]; // Problems needed each month
-		int now = S;	// Problems currently available
+		int now = S;
 		for(int i=0 ; i<12 ; i++)
 			cin >> da[i];
 		for(int i=0 ; i<12 ; i++)
@@ -23,7 +23,7 @@ int main()
 		
 		for(int i=1 ; i<12 ; i++)
 		{
-			now += da[i-1]; // Add the new problems
+			now += da[i-1]; // Problems written last month are available now.
 			if(now >= te[i])
 				now -= te[i];
 			else if(now < te[i])

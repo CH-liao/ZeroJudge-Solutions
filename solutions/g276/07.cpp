@@ -7,7 +7,7 @@
         int x;
         int dy;
         int dx;
-        bool onGrid; // Whether the player is still on the grid
+        bool onGrid;
     };
     vector<vector<int>> bomber;
     vector<man> vman;
@@ -34,11 +34,11 @@
             if(man.onGrid==1){
                 if(bomber[man.y][man.x]!=0){
                     man.onGrid=0;
-                    bomber[man.y][man.x]=-1;// 0 = no bomb, 1 = bomb, -1 = someone stepped on the bomb and it will explode
+                    bomber[man.y][man.x]=-1;// 0 = empty, 1 = armed, -1 = triggered this turn
                 }
             }
         }
-        for(int i=0;i<=bomber.size()-1;i++){ // Detonate bombs
+        for(int i=0;i<=bomber.size()-1;i++){
             for(int j=0;j<=bomber[0].size()-1;j++){
                 if(bomber[i][j]==-1){
                     bomber[i][j]=0;

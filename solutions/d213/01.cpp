@@ -5,7 +5,6 @@ using namespace std;
 
 signed main()
 {
-    // io;
     int n;
     
     int dp[64] = {0}, nn[65] = {0};

@@ -3,10 +3,9 @@ using namespace std;
 
 int n, m, x, y, mn = INT_MAX;
 int M[101][101];
-bool visits[101][101]; // visits[x][y] records whether the cell has been visited
+bool visits[101][101];
 const int dx[4] = {0, 1, 0, -1};  
 const int dy[4] = {1, 0, -1, 0};  
-// const int dxy[4][2] = {{0, 1,}, {1, 0}, {0, -1}, {-1, 0}};  
 
 bool in(int x, int y) {
     return x >= 0 && y >= 0 && x < n && y < m && visits[x][y] == 0;
@@ -27,7 +26,7 @@ signed main()
     visits[x][y] = true;
 
     while (true) {
-        int rx = -1, ry = -1, mn = INT_MAX;  // x = 1, y = 2;
+        int rx = -1, ry = -1, mn = INT_MAX;
 
         for (int i=0 ; i<4 ; i++) {          
             int nx = x + dx[i];              

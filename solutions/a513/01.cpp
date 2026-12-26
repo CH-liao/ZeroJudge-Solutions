@@ -49,7 +49,6 @@ int main()
         }
         else
         {
-            // Use a reverse iterator to print the multiset in reverse order
             for (auto it = a.rbegin(); it != a.rend(); ++it)
             {
                 cout << *it << " ";

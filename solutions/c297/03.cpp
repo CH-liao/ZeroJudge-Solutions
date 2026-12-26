@@ -2,7 +2,7 @@
 using namespace std;
 
 int ans = 0; // Total runs
-int base[4] = {0, 0, 0, 0}; // Initialize the bases
+int base[4] = {0, 0, 0, 0};
 
 int convert(string s) {
     if (s == "1B") return 1;
@@ -14,7 +14,7 @@ int convert(string s) {
     if (s == "HR") return 4;
 }
 
-void HR() {  // Handle a home run
+void HR() {
     for (int i = 1; i <= 3; i++) {
         if (base[i] == 1) {
             ans++;
@@ -43,7 +43,7 @@ int main() {
     int player = 9;
     int times[10];                  // Number of plate appearances
     vector<vector<int>> op(10); // Batting results for each player
-    memset(base, 0, sizeof(base));  // Set all bases to zero
+    memset(base, 0, sizeof(base));
 
     for (int i = 1; i <= 9; i++) {
         cin >> times[i];
@@ -52,7 +52,7 @@ int main() {
             cin >> s;
             op[i].push_back(convert(s));
         }
-    }    // Read the input
+    }
 
     int out;
     cin>> out; // Maximum number of outs

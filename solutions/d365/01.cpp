@@ -47,11 +47,10 @@ void BFS(int x, int y) {
 }
 
 bool cmp(pair <char, int> a, pair <char, int> b) {
-    // Sort by frequency in descending order
     if (a.second != b.second) {
         return a.second > b.second;
     }
-    // Break ties alphabetically (a to z)
+    // Equal counts sort alphabetically.
     return a.first < b.first;
 }
 
@@ -86,7 +85,7 @@ int main()
     cin >> N;
 
     while (N --) {
-        clear();           //clear the cache
+        clear();
 
         cin >> n >> m;
         for (int i=0 ; i<n ; i++) {

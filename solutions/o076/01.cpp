@@ -6,11 +6,11 @@ int main()
 {
     int n, temp1 = 0, temp2 = 0;
     cin >> n;
-    int ans = 1, max_ans = 1; //to record the most long line of the array
+    int ans = 1, max_ans = 1; // Current and longest decreasing runs.
 
     while (n --) {
         cin >> temp1;
-        if (temp1 < temp2)  //if the latter is less the former 
+        if (temp1 < temp2)
             ans ++;
         
         else if (temp1 >= temp2) 

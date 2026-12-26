@@ -12,9 +12,9 @@ int main()
             cin >> city[i][j];
     
     while(m--) {
-        vector<vector<int>> data(r, vector<int>(c, 0)); // Initialize migration counts to 0
+        vector<vector<int>> data(r, vector<int>(c, 0));
         
-        // Record how many people move from each region
+        // Compute moves from the population at the start of the round.
         for(int i = 0; i < r; ++i) {
             for(int j = 0; j < c; ++j) {
                 if(city[i][j] != -1)
@@ -22,9 +22,8 @@ int main()
             }   
         }
         
-        vector<vector<int>> newcity = city; // Copy the current city grid
+        vector<vector<int>> newcity = city;
         
-        // Update the city grid
         for(int i = 0; i < r; ++i) {
             for(int j = 0; j < c; ++j) {
                 if(city[i][j] == -1)
@@ -50,7 +49,7 @@ int main()
                 }
             }
         }
-        city = newcity; // Update the city grid
+        city = newcity;
     }
     
     int mx = INT_MIN, mn = INT_MAX;

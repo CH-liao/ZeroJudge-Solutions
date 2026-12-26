@@ -2,14 +2,14 @@
 using namespace std;
 
 int n,m,k;
-int dead = 0;  // Count the dead demon kings
+int dead = 0;
 vector <pair<int, int>> bump;
 vector <pair<int, int>> pass;
 
 int main()
 {
 	cin >> n >> m >> k;
-	int MAP[n][m];					// n by m grid
+	int MAP[n][m];
 	memset(MAP , 0 , sizeof(MAP));  // MAP[i][j] = 1 means there is a bomb here
 	
 	int r[k],c[k],s[k],t[k]; 
@@ -18,7 +18,7 @@ int main()
 		MAP[ r[i] ][ c[i] ] = 1;
 	}
 	
-	while(dead != k){ // While fewer than k demon kings have died
+	while(dead != k){
 		for(int i=0 ; i<k ; i++){
 			if(r[i] == -1 && c[i] == -1)
 				continue;
@@ -30,7 +30,7 @@ int main()
 				c[i] = -1;
 				dead ++;
 			}
-		}					// Calculate the new position
+		}
 		
 		for(int i=0 ; i<k ; i++){
 			if(r[i] == -1 && c[i] == -1)

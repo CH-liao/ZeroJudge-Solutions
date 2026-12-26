@@ -9,12 +9,10 @@ int main()
     cin >> input;
     vector<int> a(input.size());
     
-    // Convert characters to integers
     for (int i = 0; i < input.size(); i++) {
         a[i] = input[i] - '0';
     }
 
-    // Initialize the matrix
     char b[100][100];
     for (int i = 0; i < n; i++)
         for (int j = 0; j < m; j++)
@@ -26,25 +24,25 @@ int main()
     for (int r = 0; r < a.size(); r++) {
         int sight = a[r];
         int j = 0;
-        if (t == 1) {  // Move right
+        if (t == 1) {
             j = y;
             y = min(m - 1, y + sight);
             for (int i = j + 1; i <= y; i++)
                 b[x][i] = '*';
             t = 2;
-        } else if (t == 2) {  // Move down
+        } else if (t == 2) {
             j = x;
             x = min(n - 1, x + sight);
             for (int i = j + 1; i <= x; i++)
                 b[i][y] = '*';
             t = 3;
-        } else if (t == 3) {  // Move left
+        } else if (t == 3) {
             j = y;
             y = max(0, y - sight);
             for (int i = j - 1; i >= y; i--)
                 b[x][i] = '*';
             t = 4;
-        } else if (t == 4) {  // Move up
+        } else if (t == 4) {
             j = x;
             x = max(0, x - sight);
             for (int i = j - 1; i >= x; i--)
@@ -53,7 +51,6 @@ int main()
         }
     }
 
-    // Print the matrix
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cout << b[i][j];

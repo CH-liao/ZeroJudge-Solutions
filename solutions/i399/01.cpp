@@ -3,7 +3,7 @@ using namespace std ;
 main (){
 	int num[3];
 	int count,i;
-	for(i=0;i<3;i++){                //input num[0]  num[1] num[2]
+	for(i=0;i<3;i++){
 		cin >> num[i];
 	}
 	sort(num, num + 3, greater<int>());//now num[0]>=num[1]>=num[2]

@@ -8,7 +8,7 @@ int main()
         int c=0;
         float d;
         for(int i=a;i<=b;i++){
-            d=sqrt(i);// cout<<d<<"*";
+            d=sqrt(i);
             if(d== (int)d)
             c++;}
         cout<<c<<endl;

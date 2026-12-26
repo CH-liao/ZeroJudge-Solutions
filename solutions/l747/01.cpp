@@ -1,15 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Find the shortest path with BFS
 int bfs(const unordered_map<string, vector<string>>& gr, const string& st, const string& en) {
     if (st == en) return 0;
 
     if (gr.find(st) == gr.end() || gr.find(en) == gr.end()) {
-        return -1; // The start or destination node is missing from the graph
+        return -1;
     }
 
-    queue<pair<string, int>> q; // Store the node name first and the step count second
+    queue<pair<string, int>> q;
     unordered_set<string> vis;
     q.push({st, 0});
     vis.insert(st);
@@ -37,17 +36,14 @@ int main() {
     unordered_map<string, vector<string>> gr;
     string s, p;
 
-    // Read the connections
     for (int i = 0; i < T; ++i) {
         cin >> s >> p;
         gr[s].push_back(p);
         gr[p].push_back(s);
     }
 
-    // Read the query
     cin >> s >> p;
 
-    // Check that the nodes exist
     if (gr.find(s) == gr.end() || gr.find(p) == gr.end()) {
         cout << "False" << endl;
         return 0;

@@ -14,13 +14,13 @@ signed main()
         cin >> s[i];
     for(int i=1 ; i<=n ; i++)   
         cin >> t[i];
-    vector<int> id(n);  //index
+    vector<int> id(n);
     for(int i=0 ; i<n ; i++)
         cin >> id[i];
     while(id.size() > 1) {
         vector<int> winner, loser;
         for(int i=0 ; i<id.size()-1 ; i+=2) {
-            int win = id[i], lose = id[i+1];  //index
+            int win = id[i], lose = id[i+1];
             if(s[win]*t[win] < s[lose]*t[lose]) 
                 swap(win, lose);
             long long a = s[win], b = t[win], c = s[lose], d = t[lose];

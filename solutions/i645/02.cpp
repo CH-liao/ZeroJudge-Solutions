@@ -7,7 +7,7 @@ vector <bool> visits(15);
 
 void DFS(int id, int par) {
     if (id == M) {
-        for (int i = 0; i < M; i++) // Print exactly `M` characters to avoid extra output
+        for (int i = 0; i < M; i++)
             cout << b[i];
         cout << "\n";
         return;
@@ -17,7 +17,7 @@ void DFS(int id, int par) {
         if (!visits[i]) {
             visits[i] = true;
             b[id] = a[i];
-            DFS(id + 1, i + 1); // Fixed the recursive call to use `i + 1` so each item is selected at most once
+            DFS(id + 1, i + 1); // Increasing indices keep each combination unique.
             visits[i] = false;
         }   
     }

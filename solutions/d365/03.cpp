@@ -69,8 +69,6 @@ void print() {
 
 int main()
 {
-    //io;
-    //cin.tie(0);
     
     cin >> N;
     while (N --) {

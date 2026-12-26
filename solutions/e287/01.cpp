@@ -31,7 +31,6 @@ int main()
 
     visits[x][y] = true;
     ans += M[x][y];
-    // cout << M[x][y] << " " << x << " " << y;
 
     while (true) {
         int min = INT_MAX, nx = -1, ny = -1;

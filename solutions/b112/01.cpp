@@ -1,5 +1,5 @@
 #include <iostream>
-#include <algorithm> // for std::gcd
+#include <algorithm>
 using namespace std;
 
 int GCD(int a, int b);

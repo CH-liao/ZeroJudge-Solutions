@@ -14,7 +14,7 @@ void f()
 			else
 				reduce[i][j] = MAP[i][j] / k;
 		}
-	}  // Record how many people will leave
+	}
 	
 	for(int i=0 ; i<R ; i++){
 		for(int j=0 ; j<C ; j++){

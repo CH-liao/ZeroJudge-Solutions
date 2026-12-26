@@ -58,7 +58,7 @@ int main() {
     }
 
     if (water_count == 0) {
-        min_area = 0; // Set the minimum area to 0 if there are no puddles
+        min_area = 0;
     }
 
     cout << max_area << " " << min_area << " " << water_count << endl;

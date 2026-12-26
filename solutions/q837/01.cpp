@@ -18,7 +18,7 @@ int main()
                 op %= n;
                 for (int j=0 ; j<n ; j++) {
                     int id = j - op;
-                    if (id < 0) id += n; //adjust the id
+                    if (id < 0) id += n;
                     arr[i][j] = temp[id];
                 }
             }
@@ -34,21 +34,21 @@ int main()
             }
         }
 
-        // to find the max_kind
+        // Each column scores its highest character frequency.
         for (int j=0 ; j<n ; j++) {
             vector <char> temp;
             for (int i=0 ; i<m ; i++) {
                 temp.push_back(arr[i][j]);
             }
 
-            sort (temp.begin(), temp.end()); //sort the data
-            int mx = 1, now = 1;  //
+            sort (temp.begin(), temp.end());
+            int mx = 1, now = 1;
             char last_char = temp[0];
             for (int i=1 ; i<temp.size() ; i++) {
-                if (temp[i] == last_char) now ++;   //
-                else now = 1, last_char = temp[i];  //
+                if (temp[i] == last_char) now ++;
+                else now = 1, last_char = temp[i];
                 
-                mx = max(mx, now); //compare the max
+                mx = max(mx, now);
             }
             ans += mx;
         }

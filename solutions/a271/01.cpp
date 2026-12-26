@@ -1,7 +1,6 @@
 #include <bits/stdc++.h>
 #define IOS ios::sync_with_stdio(0),cin.tie(0),cout.tie(0);
 using namespace std;
-/*-----------------------------------------*/
 int main(){IOS;
    int x,y,z,w,n,m;
    int r;
@@ -16,7 +15,7 @@ int main(){IOS;
       int k=0; // Number of times poisoned
       while(ss>>a){
          m-=k*n;
-         if(m<=0){ // Check whether the rabbit survived the poison
+         if(m<=0){ // Poison takes effect before the next meal.
             cout<<"bye~Rabbit\n";
             break;
          }
@@ -27,7 +26,7 @@ int main(){IOS;
             m-=w;
             k++;
          }
-         if(m<=0){ // Check whether the rabbit survived the meal
+         if(m<=0){
             cout<<"bye~Rabbit\n";
             break;
          }

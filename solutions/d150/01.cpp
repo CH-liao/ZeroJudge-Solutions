@@ -16,9 +16,9 @@ int main()
         int ans = 0;
         sort(a.begin(), a.end());
         while(a.size() >= 3){
-            a.pop_back(); // Remove the largest value
-            a.pop_back(); // Remove the second-largest value
-            ans += a.back(); // Add the new maximum
+            a.pop_back();
+            a.pop_back();
+            ans += a.back(); // Every third item is free, starting from the most expensive.
             a.pop_back();
         }
         cout << ans << endl;

@@ -4,7 +4,7 @@ using namespace std;
 int main(){
 	ios_base::sync_with_stdio(0);
 	cin.tie(0);
-	int primes[5000],t=0,root; // Store prime divisors for testing numbers from 2 to 2147483647
+	int primes[5000],t=0,root; // Only prime divisors up to sqrt(INT_MAX) are needed.
 	bool b=1;
 	root=sqrt(2147483647);
 	for(int i=2;i<=root;i++){
@@ -16,7 +16,7 @@ int main(){
 			}		
 			
 		}
-		if(b) primes[t++]=i;// Build the prime table
+		if(b) primes[t++]=i;
 	}
 	
 	int n;

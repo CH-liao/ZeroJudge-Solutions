@@ -5,15 +5,13 @@ bool taken[40][60]; // 0 based
 int used; // Count the occupied cells
 int no;
 void A(int j){
-	int i = c;  // Start on the right. The index i tracks the right edge of the block.
+	int i = c;  // i tracks the right edge of the block.
 	for(;i >= 0;i--){
 		if(i == 0 || taken[j][i-1] || taken[j+1][i-1] || taken[j+2][i-1] || taken[j+3][i-1]) break;
-                // Check whether the block can move one cell left. Occupied cells block the move.
 	}
-        // The loop breaks when the block cannot move any farther left,
-        // so i marks the leftmost valid placement.
+        // The block is now as far left as it can go.
 	if(i >= c) no ++; // The block does not fit
-	else { // The block fits. Update the grid.
+	else {
 		taken[j][i] = true;
 		taken[j+1][i] = true;
 		taken[j+2][i] = true;
@@ -89,14 +87,6 @@ int main(){
 		if(ch == 'C') C(j);
 		if(ch == 'D') D(j);
 		if(ch == 'E') E(j);
-		/*
-                Try using this technique to debug your solution during the exam.
-		for(int i = 0;i < r;i++){
-			for(int j = 0;j < c;j++){
- 				cout << taken[i][j] << " \n"[j == c-1];
-			}
-		}
-		*/
 	}
 	cout << r * c - used << ' ' << no << '\n';
 }

@@ -5,7 +5,6 @@ using namespace std;
 
 int main()
 {
-    // io;
     int n;
     while (cin >> n) {
         bool a = true, b = true, c =true;

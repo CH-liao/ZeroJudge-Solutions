@@ -20,5 +20,4 @@ int main(){
     int n;
     cin >> n;
     hanoi(n, 'A', 'B', 'C');
-    //cout << step << '\n';
 }

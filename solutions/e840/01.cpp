@@ -24,7 +24,7 @@ int main()
 	
 	ans+=num*2 + eng*3 + a.size()*3;
 	if(num > 0 && eng > 0  && a.size() >= 8)
-		ans+=10;  // Apply the score bonus
+		ans+=10;
 	else
 		ans -= 5;
 		

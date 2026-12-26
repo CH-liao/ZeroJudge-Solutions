@@ -3,14 +3,14 @@ using namespace std;
 int a[100][100];
 int b[100][100];
 int n,m;
-void s(){      //180
+void s(){      // Reverse the row order.
     memcpy(b,a,sizeof(a));
     for(int i=0;i<n;i++){
         for(int j=0;j<m;j++)
             a[i][j]=b[n-1-i][j];
     }
 }
-void f(){      //90
+void f(){      // Rotate 90 degrees clockwise.
     swap(n,m);
     memcpy(b,a,sizeof(a));
     for(int i=0;i<n;i++){
@@ -27,8 +27,8 @@ int main()
             cin>>a[i][j];
     }        
     
-    s();   //180
-    f();   //90
+    s();
+    f();
     
     for(int i=0;i<n;i++){
         for(int j=0;j<m;j++){

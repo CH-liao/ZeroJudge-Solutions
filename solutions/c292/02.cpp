@@ -6,7 +6,7 @@ int main()
 	const int dx[] = {0, -1, 0, 1};
 	const int dy[] = {-1, 0, 1, 0};
 	
-	int n , dir;  // dir stores the direction
+	int n , dir;
 	cin >> n >> dir;
 	vector <vector<int> > a(n , vector<int>(n));
 	for(int i=0 ; i<n ; i++)

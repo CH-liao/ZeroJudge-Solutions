@@ -33,5 +33,4 @@ int main()
   }
 }
 
-// # Note
 // Submit when the computer clock shows 0 to 10 seconds past the minute.

@@ -2,11 +2,11 @@
 using namespace std;
 
 int josephus(int n, int k) {
-    int survivor = 0; // Initial survivor position (zero-based)
+    int survivor = 0;
     for (int i = 1; i <= n; i++) {
         survivor = (survivor + k) % i;
     }
-    return survivor + 1; // Convert from zero-based to one-based indexing
+    return survivor + 1; // The answer is one-based.
 }
 
 int main() {

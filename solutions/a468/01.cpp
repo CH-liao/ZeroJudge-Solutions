@@ -5,7 +5,7 @@ int up(int a,int n);// Find the largest multiple of n at or below a
 
 int low(int a,int n);// Find the smallest multiple of n at or above a
 int arr_find(string a);// Look up the month number
-string month[]= {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November","December"};// Month lookup table
+string month[]= {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November","December"};
 int main(){
     int n;
     cin >> n;

@@ -8,8 +8,8 @@ int main() {
         for(i = 1; i <= n; i++) {
             for(j = 1; j <= n; j++) {
                 cin >> o[i][j];
-                l[i] += o[i][j];  // Corrected
-                r[j] += o[i][j];  // Corrected
+                l[i] += o[i][j];
+                r[j] += o[i][j];
             }
         }
         for(i = 1; i <= n; i++) {

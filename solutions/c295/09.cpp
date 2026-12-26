@@ -2,7 +2,7 @@
 using namespace std;
 int N,M,S=0;
 int a[20][20],b[20];
-void sum(){  // Find the maximum sum
+void sum(){  // Sum the row maxima.
     int n=0;
     for(int i=0;i<N;i++){
         int max=0;

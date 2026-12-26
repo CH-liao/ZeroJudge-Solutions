@@ -6,13 +6,11 @@ int main() {
     cin >> n >> m >> a;
 
     // Round up the number of tiles needed in each direction
-    long long num_tiles_length = (n + a - 1) / a; // Equivalent to ceil(n / a)
-    long long num_tiles_width = (m + a - 1) / a;  // Equivalent to ceil(m / a)
+    long long num_tiles_length = (n + a - 1) / a;
+    long long num_tiles_width = (m + a - 1) / a;
 
-    // Compute the total number of tiles
     long long total_tiles = num_tiles_length * num_tiles_width;
 
-    // Print the result
     cout << total_tiles << endl;
 
     return 0;

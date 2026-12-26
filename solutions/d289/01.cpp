@@ -7,9 +7,9 @@ int main()
     int n;
     while(cin >> n)
     {
-        vector<long long> dp(n + 1, 0); // Dynamic programming array
+        vector<long long> dp(n + 1, 0);
         
-        dp[0] = 1; // There is one way to make 0 in the base case
+        dp[0] = 1; // Only the empty selection makes zero.
         
         for(int i = 0; i < 8; i++)
         {
@@ -19,6 +19,6 @@ int main()
             }
         }
         
-        cout << dp[n] << endl; // Print the number of ways to make n
+        cout << dp[n] << endl;
     }
 }

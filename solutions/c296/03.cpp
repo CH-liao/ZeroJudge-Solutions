@@ -11,14 +11,14 @@ int main() {
     int now = 0;
 
     while (k--) {
-        now = (now + m - 1) % n; // Find the position where the bomb goes off
-        a.erase(a.begin() + now); // Remove the person at that position
-        n--; // Update the array size
-        if (now == n) { // Wrap around if now is out of bounds
+        now = (now + m - 1) % n; // Counting starts at the current player.
+        a.erase(a.begin() + now);
+        n--;
+        if (now == n) { // Wrap around after erasing the last element.
             now = 0;
         }
     }
 
-    cout << a[now] << endl; // Print the lucky survivor
+    cout << a[now] << endl;
     return 0;
 }

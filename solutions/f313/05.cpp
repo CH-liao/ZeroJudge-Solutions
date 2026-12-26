@@ -21,7 +21,7 @@ int main()
                 else
                     data[i][j] = city[i][j] / k;
             }   
-        }       // Record migration counts
+        }
         
         for(int i=0 ; i<r ; i++){
             for(int j=0 ; j<c ; j++){

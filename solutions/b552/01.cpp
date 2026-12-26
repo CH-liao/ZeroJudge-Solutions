@@ -23,9 +23,7 @@ int main(){
 	while (cin>>s){
 		// Subtract 48 from the ASCII code to get the digit
 		while(ptr<=9){
-			// Append the next digit
 			now=now*10+int(s[ptr])-48;
-			// Test for primality
 			if (prime(now)){
 				a.push_back(now);
 				now=0;

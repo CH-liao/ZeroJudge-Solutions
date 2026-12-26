@@ -2,7 +2,6 @@
 #include <cmath>
 using namespace std;
 
-// Check for a leap year
 bool isLeapYear(int year) {
     if (year % 4 == 0) {
         if (year % 100 == 0) {
@@ -18,11 +17,10 @@ bool isLeapYear(int year) {
         return false;
 }
 
-// Count the days from the start of the year to the given date
 int daysFromStartOfYear(int year, int month, int day) {
     int daysPerMonth[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
     if (isLeapYear(year)) {
-        daysPerMonth[1] = 29; // February has 29 days in a leap year
+        daysPerMonth[1] = 29;
     }
     int days = 0;
     for (int i = 0; i < month - 1; ++i) {
@@ -32,7 +30,7 @@ int daysFromStartOfYear(int year, int month, int day) {
     return days;
 }
 
-// Count the days from January 1, AD 1 to the given date
+// January 1, AD 1 counts as day 1.
 int daysFromEpoch(int year, int month, int day) {
     int days = 0;
     for (int i = 1; i < year; ++i) {

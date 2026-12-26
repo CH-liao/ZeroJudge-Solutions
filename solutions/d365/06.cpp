@@ -39,7 +39,6 @@ void prints() {
 
 signed main()
 {
-    //io;
     cin >> T;
     while (T --) {
         memset (visits, false, sizeof(visits));

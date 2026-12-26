@@ -4,7 +4,6 @@ using namespace std;
 
 int main()
 {
-    //f[30000]={0,1},g[30000]={0,1};
     long long int n;
     while(cin>>n){
         long long int f[30000]={0,1}, g[30000]={0,1};

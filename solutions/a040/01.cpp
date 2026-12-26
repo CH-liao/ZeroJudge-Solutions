@@ -4,8 +4,6 @@ using namespace std;
 
 int main()
 {
-   // std::ios_base::sync_with_stdio(false);
-//std::cin.tie(0);
     int a,b,c,d[8]={0},q=0,m=0,t=0,f=0,j;
     cin>>a>>b;
     for(int i=a;i<=b;i++){

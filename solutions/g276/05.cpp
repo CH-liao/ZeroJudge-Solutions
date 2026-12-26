@@ -20,7 +20,7 @@ int main()
 		MAP[ r[i] ][ c[i] ] = 1;
 	}
 		
-	int dead = 0; // Count deaths
+	int dead = 0;
 		
 	while(dead != k){
 		for(int i=0 ; i<k ; i++){

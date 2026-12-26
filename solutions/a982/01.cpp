@@ -43,12 +43,6 @@ int main()
 
     bfs(1, 1);
 
-  /*  for (int i=0 ; i<n ; i++) {
-        for (int j=0 ; j<n ; j++) {
-            cout << setw(4) << dis[i][j] << " ";
-        }
-        cout << "\n";
-    }*/
     
     if (dis[n-2][n-2] == -1) 
         cout << "No solution!";

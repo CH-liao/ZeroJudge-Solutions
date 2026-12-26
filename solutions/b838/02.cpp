@@ -8,11 +8,11 @@ int main() {
     
     while (t--) {
         string s;
-        getline(cin, s); // Read the entire line
+        getline(cin, s);
         
-        stack<char> stk; // Store opening parentheses
-        bool valid = true; // Track whether the parentheses are balanced
-        int pairCount = 0; // Count pairs of parentheses
+        stack<char> stk;
+        bool valid = true;
+        int pairCount = 0;
         
         for (char c : s) {
             if (c == '(') {
@@ -28,7 +28,6 @@ int main() {
             }
         }
         
-        // Check that the stack is empty at the end
         if (!stk.empty()) {
             valid = false;
         }

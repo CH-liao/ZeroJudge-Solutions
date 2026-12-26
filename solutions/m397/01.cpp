@@ -7,12 +7,11 @@ int main() {
 
     int a, b;
     
-    // Compute a first to avoid division by zero
     if (x != y) {
         a = (n - m * y) / (x - y);
         b = m - a;
         
-        // Check that a and b are nonnegative integers
+        // Check the original equation because integer division truncates.
         if (a >= 0 && b >= 0 && (a * x + b * y == n)) {
             cout << a << " " << b;
         } else {

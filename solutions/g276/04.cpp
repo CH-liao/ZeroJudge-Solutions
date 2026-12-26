@@ -23,7 +23,7 @@ int main()
 	{
 		for(int i=0 ; i<k ; i++)
 		{
-			if(r[i] == -1 && c[i] == -1)  // Skip dead demon kings
+			if(r[i] == -1 && c[i] == -1)
 			 	continue;
 			r[i] += s[i];
 			c[i] += t[i];
@@ -31,9 +31,9 @@ int main()
 			{
 				r[i] = -1;
 				c[i] = -1;
-				now --; // Another demon king died
+				now --;
 			}
-		}		// Process moves
+		}
 		 
 		for(int i=0 ; i<k ; i++)
 		{
@@ -41,13 +41,13 @@ int main()
 				continue;
 			if(MAP[r[i]][c[i]] == 1)
 			{
-				now --; // Another demon king died
+				now --;
 				save.push_back(make_pair(r[i],c[i])); 
 				r[i] = -1;
 				c[i] = -1;
 				
 			}
-			else // Did not step on a bomb
+			else
 			{
 				bump.push_back(make_pair(r[i] , c[i]));
 			} 

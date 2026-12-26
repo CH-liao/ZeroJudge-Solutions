@@ -8,7 +8,6 @@ int main()
     vector<int> a(n);
     set<int> zero_indices;
     
-    // Initialize the array and record the indices of all zeros
     for(int i = 0; i < n; i++) {
         cin >> a[i];
         if(a[i] == 0) {
@@ -22,7 +21,6 @@ int main()
             int x;
             cin >> x;
             if(!zero_indices.empty()) {
-                // Find the first zero in the array
                 int idx = *zero_indices.begin();
                 zero_indices.erase(zero_indices.begin());
                 a[idx] = x;

@@ -24,7 +24,6 @@ int main()
         string s;
         getline(cin, s);
         cout << endl;
-        // Check whether the map contains the requested key
         if(a.find(s) != a.end()) 
         {
             cout << a[s] << endl;

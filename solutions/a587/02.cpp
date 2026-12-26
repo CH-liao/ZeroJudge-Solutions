@@ -3,7 +3,6 @@ using namespace std;
 
 signed main()
 {
-   // cin.tie(0)->sync_with_stdio(0);
     int n;
     while (cin >> n) {
         int h[n], w[n];

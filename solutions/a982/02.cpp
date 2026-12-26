@@ -10,7 +10,6 @@ bool in (int x, int y) {
 
 signed main()
 {
-    //io;
     cin >> n;
     vector <vector <char> > M(n, vector <char> (n));
     for (int i=0 ; i<n ; i++)

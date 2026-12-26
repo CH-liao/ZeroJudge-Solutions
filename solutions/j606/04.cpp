@@ -7,8 +7,8 @@ char ans[25][25];
 
 int main(){
 
-    ios_base::sync_with_stdio(0);     // Speed up cin
-    cin.tie(0);                                   // Speed up cin
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);
 
 
     int k, q, r;

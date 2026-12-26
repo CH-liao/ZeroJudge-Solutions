@@ -32,16 +32,16 @@ int main()
     for(int i=0;i<R;i++){
         for(int j=0;j<C;j++)
             cin>>date[i][j];
-    }           // Read the matrix
+    }
     
     int op[M];
     for(int i=0;i<M;i++)
-        cin>>op[i];  // Read the operations
+        cin>>op[i];
     
     for(int i=(M-1);i>=0;i--){
-        if(op[i]==0)  // 0 means rotate
+        if(op[i]==0)
             left();
-        else          // 1 means flip
+        else
             flip();
     }
     
