@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <set>
+#include <vector>
 using namespace std;
 #define int long long
 #define io ios_base::sync_with_stdio(0); cin.tie(0);
@@ -11,7 +13,7 @@ signed main()
     set<int> s;
     s.insert(0);
     s.insert(l);
-    int arr[n];
+    vector<int> arr(n+1);
     for (int i=0 ; i<n ; i++) {
         int x, y;
         cin >> x >> y;

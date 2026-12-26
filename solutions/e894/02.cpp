@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int c(int x, int N) {
@@ -21,7 +21,7 @@ int main()
 {
     int N, M;
     while (cin >> N >> M) {
-        int lo = -1e12, hi = 1e12;
+        int lo = -10000 * N, hi = 2 * N * N;
         int result = lo;
         while (lo <= hi) {
             int mid = (lo + hi) / 2;

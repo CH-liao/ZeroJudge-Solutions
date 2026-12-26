@@ -1,20 +1,22 @@
 #include <iostream>
-#include <math.h>
 using namespace std;
 
 int main()
 {
-    int a,b,c,d[8]={0},q=0,m=0,t=0,f=0,j;
+    int a,b,c,d[8],q,t,f=0;
     cin>>a>>b;
     for(int i=a;i<=b;i++){
-        c=i; q=0;t=0;d[8]={};m=0;
+        c=i; q=0; t=0;
         while(c>0){
             d[q++]=c%10;
             c/=10;
-            m++;
         }
-        for(int k=0;k<q;k++)
-           t+=pow(d[k],m);
+        for(int k=0;k<q;k++){
+            int power=1;
+            for(int j=0;j<q;j++)
+                power*=d[k];
+            t+=power;
+        }
         
         if(t==i){
             cout<<i<<" ";

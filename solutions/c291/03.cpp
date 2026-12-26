@@ -3,13 +3,11 @@ using namespace std;
 int N,ans=0;
 int fri[50000],use[50000];
 
-int group(int a){
-    if(use[a]==1) return 0;
-    else {
+void group(int a){
+    while(use[a]==0){
         use[a]=1;
-        group(fri[a]);
+        a=fri[a];
     }
-    
 }
 
 int main()
@@ -27,6 +25,6 @@ int main()
         }
     }
     
-    cout<<ans;
+    cout<<ans<<'\n';
     
 }

@@ -5,7 +5,7 @@ int main()
 {
     int n, a1 = 0, w, t, tt = -1;
     cin >> n;
-    int a[n] = {0}, b[n] = {0};
+    vector<long long> a(n+1), b(n+1);
     for(int i=1 ; i<=n ; i++){
         cin >> a1;
         a[i] = a[i-1] + a1;

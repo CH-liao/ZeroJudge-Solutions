@@ -3,14 +3,16 @@
 using namespace std;
 int main()
 {
-    int a,b,c;
-    float d;
+    long long a,b,c;
     cin>> a >> b >> c ;
-    d=b*b-(4*a*c);
+    long double d=(long double)b*b-4.0L*a*c;
     if(d>0){
-        cout<<"Two different roots x1="<<(-b+sqrt(d))/2*a<<" , "<<"x2="<<(-b-sqrt(d))/(2*a);}
+        long long root=sqrt(d);
+        long long x1=(-b+root)/(2*a), x2=(-b-root)/(2*a);
+        if(x1<x2) swap(x1,x2);
+        cout<<"Two different roots x1="<<x1<<" , x2="<<x2;}
     if(d==0){
-        cout<<"Two same roots x="<<(-b-sqrt(d))/(2*a);}
+        cout<<"Two same roots x="<<-b/(2*a);}
     if(d<0){
         cout<<"No real root";
     }

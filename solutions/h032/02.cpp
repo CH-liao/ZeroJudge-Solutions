@@ -3,13 +3,23 @@ using namespace std;
 int n , a , b , ans = 0 , root = 0;
 vector<int> child[100010];
 int h[100010] = {0};
-int DFS(int r)
+void DFS(int r)
 {
-	for(int v : child[r])
-	{
-		DFS(v);
-		ans = max(ans , h[v] + 1 + h[r]);
-		h[r] = max(h[r] , h[v] + 1);
+	stack<int> path;
+	vector<size_t> next(n);
+	path.push(r);
+	while(!path.empty()){
+		r = path.top();
+		if(next[r] < child[r].size()){
+			path.push(child[r][next[r]++]);
+			continue;
+		}
+		path.pop();
+		for(int v : child[r])
+		{
+			ans = max(ans , h[v] + 1 + h[r]);
+			h[r] = max(h[r] , h[v] + 1);
+		}
 	}
 }
 

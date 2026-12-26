@@ -3,15 +3,15 @@ using namespace std;
 
 long long ans = 0;	
 long long k , n;
-string price[3]; //one two three
-string a; // Number being checked for a prize
+string price[3];
+string a;
 
 int priceone(int z)
 {		
 	if(a == price[z])
-		return 500000;		// Top prize
-							// k = 9
-	bool check = 1;			// 0 1 2 3 4 5 6 7 5
+		return 500000;
+
+	bool check = 1;
 	for(int i=k-1 ; i>1 ; i--)
 	{
 		if(a[i] != price[z][i])
@@ -52,13 +52,15 @@ int priceone(int z)
 
 int main()
 {
+	ios::sync_with_stdio(0);
+	cin.tie(0);
 	cin >> k >> n;
 	cin >> price[0] >> price[1] >> price[2];
 
 	while(n --)
 	{
 		cin >> a;
-		int mx;
+		int mx = 0;
 		for(int i=0 ; i<3 ; i++)
 			mx = max(mx , priceone(i));
 		ans += mx;	

@@ -1,17 +1,17 @@
 #include <iostream>
 #include <climits>
-#include <cmath>
+#include <algorithm>
 
 using namespace std;
 
 int main()
 {
   int m, n;
-  int ans = INT32_MIN;
+  int ans = INT_MIN;
   int a[10005];
   int l[10005];
   int r[10005];
-  int DP[55][10005];
+  static int DP[55][10005] = {};
 
   cin >> m >> n;
 

@@ -3,7 +3,7 @@
 #include <algorithm>
 using namespace std;
 
-vector <int> array;
+vector <int> values;
 
 int main ( void ) {
 int n, input;
@@ -11,22 +11,22 @@ int n, input;
 while ( cin >> n ) {
 for ( int i = 0; i < n; ++i ) {
 cin >> input;
-array.push_back ( input );
+values.push_back ( input );
 }
 
-sort ( array.begin(), array.end() );
+sort ( values.begin(), values.end() );
 int cnt = 0;
 
-for ( int i = 0; i < array.size(); ++i ) {
+for ( int i = 0; i < n; ++i ) {
 ++cnt;
 
-if ( array[i + 1] != array[i] ) {
-cout << array[i] << " " << cnt << endl;
+if ( i + 1 == n || values[i + 1] != values[i] ) {
+cout << values[i] << " " << cnt << endl;
 cnt = 0;
 }
 }
 
-array.clear();
+values.clear();
 }
 
 return 0;

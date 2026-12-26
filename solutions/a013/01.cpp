@@ -1,9 +1,10 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int roman_to_arabic(char roman[11]) {
-    int i = 0, arabic = 0;
-    while(roman[i] != '\0' && roman[i] != '\n') {
+int roman_to_arabic(const string& roman) {
+    size_t i = 0;
+    int arabic = 0;
+    while(i < roman.size()) {
         switch(roman[i]) {
             case 'I': {
                 if(roman[i+1] == 'V') {
@@ -77,7 +78,7 @@ int roman_to_arabic(char roman[11]) {
 
 void arabic_to_roman(int arabic) {
     int i = 0;
-    char roman_temp[15] = {}, roman[11] = {};
+    char roman_temp[19] = {}, roman[16] = {};
     while(arabic >= 1000) {
         roman_temp[i] = 'M';
         arabic -= 1000;
@@ -118,7 +119,7 @@ void arabic_to_roman(int arabic) {
         if(roman_temp[i] == roman_temp[i+1] && roman_temp[i+1] == roman_temp[i+2] && roman_temp[i+2] == roman_temp[i+3]) {
             switch(roman_temp[i]) {
                 case 'C': {
-                    if(roman_temp[i-1] == 'D') {
+                    if(i > 0 && roman_temp[i-1] == 'D') {
                         roman[j-1] = 'C';
                         roman[j] = 'M';
                     }
@@ -130,7 +131,7 @@ void arabic_to_roman(int arabic) {
                     break;
                 }
                 case 'X': {
-                    if(roman_temp[i-1] == 'L') {
+                    if(i > 0 && roman_temp[i-1] == 'L') {
                         roman[j-1] = 'X';
                         roman[j] = 'C';
                     }
@@ -142,7 +143,7 @@ void arabic_to_roman(int arabic) {
                     break;
                 }
                 case 'I': {
-                    if(roman_temp[i-1] == 'V') {
+                    if(i > 0 && roman_temp[i-1] == 'V') {
                         roman[j-1] = 'I';
                         roman[j] = 'X';
                     }
@@ -165,14 +166,8 @@ void arabic_to_roman(int arabic) {
 }
 
 int main() {
-    while(1) {
-        char test[10];
-        cin >> test;
-        if(test[0] == '#')
-            break;
-        char roman_1[11] = {}, roman_2[11] = {};
-        strcpy(roman_1, test);
-        cin >> roman_2;
+    string roman_1, roman_2;
+    while(cin >> roman_1 && roman_1 != "#" && cin >> roman_2) {
         int arabic_1 = roman_to_arabic(roman_1), arabic_2 = roman_to_arabic(roman_2);
         int arabic_difference = abs(arabic_1 - arabic_2);
         if(arabic_difference == 0)
