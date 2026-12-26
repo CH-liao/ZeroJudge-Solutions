@@ -4,15 +4,16 @@ using namespace std;
 int r, c, cnt, f, l, nx, ny, mx;
 int qx[250000], qy[250000], dx[4] = { 0, 1, 0, -1 }, dy[4] = { -1, 0, 1, 0 };
 bool vis[510][510];
-char rm[501][501];
+string rm[501];
 
 int main() {
 	ios_base::sync_with_stdio(0);
 	cin.tie(0);
     while (cin >> r >> c) 
 	{
-        for (int i = 0; i < r; i++) 
-            cin >> rm[i];
+        if (r < 0 || r > 500 || c < 0 || c > 500) return 0;
+        for (int i = 0; i < r; i++)
+            if (!(cin >> rm[i]) || rm[i].size() != size_t(c)) return 0;
         memset(vis, false, sizeof(vis));
 		cnt = mx = 0;
         for (int i = 0; i < r; i++)

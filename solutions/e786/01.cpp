@@ -1,4 +1,5 @@
 #include<iostream>
+#include<string>
 
 using namespace std;
 
@@ -6,41 +7,25 @@ int main()
 
 {
 
-    int i,i2,a,t=0;
+    size_t i,i2,t=0;
 
-    char s[1000];
+    string s;
 
-    cin>>s;
+    if (!(cin >> s)) return 0;
 
-    for(i2=0; i2<1000; i2++)
-
-    {
-
-        if(int (s[i2])==0)
-
-           {
-
-               break;
-
-           }
-
-    }i2=i2-1;
-
-    a=i2;
+    i2 = s.size() - 1;
 
     for(i=0; i<=i2; i++)
 
     {
 
-        if(char(s[i])==char(s[a]))
+        if(char(s[i])==char(s[i2-i]))
 
         {
 
             t++;
 
         }
-
-        a--;
 
     }
 

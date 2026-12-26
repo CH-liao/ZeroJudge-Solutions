@@ -2,14 +2,15 @@
 using namespace std;
 int main()
 {
-    char ans[25][25];
+    string ans[25];
     int k,q,r;
-    cin>>k>>q>>r;
-    cin>>ans[0];
+    if (!(cin >> k >> q >> r >> ans[0]) || k < 1 || ans[0].size() != size_t(k)
+        || q < 0 || q >= 25 || r < 0 || r > k) return 0;
     for(int i=0;i<q;i++){
+        ans[i+1].resize(k);
         for(int j=0;j<k;j++){
             int x;
-            cin>>x;
+            if (!(cin >> x) || x < 1 || x > k) return 0;
             ans[i+1][x-1]=ans[i][j];
         }
     }

@@ -2,14 +2,15 @@
 using namespace std;
 
 int main() {
-    char x[1000];
+    string x;
     while (cin >> x) {
-        int s = strlen(x), sum = 0;
-        int fact1 = 0, fact2 = 0, fact3 = 0;
+        const size_t s = x.size();
+        int sum = 0;
+        size_t fact1 = 0, fact2 = 0, fact3 = 0;
 
         if (s >= 8) sum++;
         
-        for (int i = 0; i < s; i++) {
+        for (size_t i = 0; i < s; i++) {
             if (x[i] >= 'a' && x[i] <= 'z') fact1++;
             else if (x[i] >= 'A' && x[i] <= 'Z') fact2++;
             else fact3++;

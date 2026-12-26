@@ -119,13 +119,17 @@ int main()
 {
     int testcases;
 
-    cin >> testcases;
+    if (!(cin >> testcases) || testcases < 0) return 0;
     while(testcases--)
     {
-        cin >> n >> m;
+        if (!(cin >> n >> m) || n < 1 || n >= N || m < 1 || m >= N) return 0;
 
+        string row;
         for(int i = 1; i <= n; i++)
-            cin >> (MAP[i] + 1);
+        {
+            if (!(cin >> row) || row.size() != size_t(m)) return 0;
+            copy(row.begin(), row.end(), MAP[i] + 1);
+        }
 
         escape = false;
         BFS_fire();

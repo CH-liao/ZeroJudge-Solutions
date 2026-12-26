@@ -4,13 +4,14 @@ using namespace std;
 int main()
 {
     int k;
-    char str[100000] = {'0'};
-    int countt[100000] = {1, 0};
+    string str;
     int index = 0, len = 0, maxlen = 0;
-    cin >> k >> str;
+    if (!(cin >> k >> str)) return 0;
+    vector<int> countt(str.size(), 0);
+    countt[0] = 1;
 
-    for( int i=1 ; i<strlen(str) ; i++) {
-        if( islower(str[i]) != islower(str[i-1]) )
+    for( size_t i=1 ; i<str.size() ; i++) {
+        if( islower(static_cast<unsigned char>(str[i])) != islower(static_cast<unsigned char>(str[i-1])) )
             index++;
         countt[index]++;
     }

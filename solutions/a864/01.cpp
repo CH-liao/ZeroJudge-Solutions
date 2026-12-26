@@ -2,12 +2,12 @@
 using namespace std;
 
 int main(int argc, char** argv) {
-	char name[100];
+	string name;
 	double B,V;
-	while(cin>>name, strcmp(name,"END")!=0)
+	while (cin >> name && name != "END")
 	{
-		cin >>B >>V;
-		printf("%s %.2lf", name, B-V);
+		if (!(cin >> B >> V)) break;
+		printf("%s %.2lf", name.c_str(), B-V);
 		double d=B-V;
 		if     (d <-0.25) printf(" O");
 		else if(d < 0.0 ) printf(" B");
