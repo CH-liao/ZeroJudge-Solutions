@@ -1,0 +1,63 @@
+#include<bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int a;
+    while(cin>>a)
+  {
+    if(a<0)
+    {
+        a=-1*a;
+        a=a%12;
+        a=13-a;
+    }
+    if(a%12==1)
+    {
+        cout<<"鼠"<<endl;
+    }
+    if(a%12==2)
+    {
+        cout<<"牛"<<endl;
+    }
+        if(a%12==3)
+    {
+        cout<<"虎"<<endl;
+    }
+        if(a%12==4)
+    {
+        cout<<"兔"<<endl;
+    }
+        if(a%12==5)
+    {
+        cout<<"龍"<<endl;
+    }
+        if(a%12==6)
+    {
+        cout<<"蛇"<<endl;
+    }
+        if(a%12==7)
+    {
+        cout<<"馬"<<endl;
+    }
+        if(a%12==8)
+    {
+        cout<<"羊"<<endl;
+    }
+        if(a%12==9)
+    {
+        cout<<"猴"<<endl;
+    }
+        if(a%12==10)
+    {
+        cout<<"雞"<<endl;
+    }
+        if(a%12==11)
+    {
+        cout<<"狗"<<endl;
+    }
+        if(a%12==0)
+    {
+        cout<<"豬"<<endl;
+    }
+  }
+}

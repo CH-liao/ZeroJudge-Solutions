@@ -1,0 +1,20 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+	int t;
+	cin >> t;
+	while(t --)
+	{
+		
+		int a , b , c , d , e , f;
+		cin >> a >> b >> c >> d >> e >> f;
+	
+	
+		int y = (d*c-a*f)/(b*d-a*e);
+
+int x=(e*c-b*f)/(a*e-b*d)	;
+    cout << x << " " << y << endl;
+	}
+}
