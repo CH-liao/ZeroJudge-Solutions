@@ -30,7 +30,7 @@ int main()
 			dp[i][j] = max(r[j] , l[j]);	
 	}
 	
-	int ans = 0;
+	int ans = INT_MIN;
 	for(int i=1 ; i<=n ; i++)
 		ans = max(ans , dp[m][i]);
 	cout << ans;
