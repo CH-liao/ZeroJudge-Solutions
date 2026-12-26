@@ -2,53 +2,52 @@
 using namespace std;
 
 int R , C , k , m;
-vector <vector<int> > MAP(51 , vector<int>(51)) , reduce(51 , vector<int>(51));;
+vector <vector<int> > MAP(51 , vector<int>(51)) , outflow(51 , vector<int>(51));
 
 void f()
 {
 	for(int i=0 ; i<R ; i++){
 		for(int j=0 ; j<C ; j++){
 			if(MAP[i][j] < 0)
-				reduce[i][j] = 0;   
+				outflow[i][j] = 0;
 			else
-				reduce[i][j] = MAP[i][j] / k;
+				outflow[i][j] = MAP[i][j] / k;
 		}
 	}
-	
-	// For each neighboring city, subtract those leaving and add those arriving.
+
 	for(int i=0 ; i<R ; i++){
 		for(int j=0 ; j<C ; j++){
 			if(MAP[i][j] == -1)
 				continue;
-			
-			if(i > 0 && MAP[i-1][j] > 0){
-				MAP[i][j] -= reduce[i][j];
-				MAP[i][j] += reduce[i-1][j];
-			}					
-			if(i < R-1 && MAP[i+1][j] > 0){
-				MAP[i][j] -= reduce[i][j];
-				MAP[i][j] += reduce[i+1][j];
-			} 
-			if(j > 0 && MAP[i][j-1] > 0){
-				MAP[i][j] -= reduce[i][j];
-				MAP[i][j] += reduce[i][j-1];
+
+			if(i > 0 && MAP[i-1][j] != -1){
+				MAP[i][j] -= outflow[i][j];
+				MAP[i][j] += outflow[i-1][j];
 			}
-			if(j < C-1 && MAP[i][j+1] > 0){
-				MAP[i][j] -= reduce[i][j];
-				MAP[i][j] += reduce[i][j+1];
+			if(i < R-1 && MAP[i+1][j] != -1){
+				MAP[i][j] -= outflow[i][j];
+				MAP[i][j] += outflow[i+1][j];
+			}
+			if(j > 0 && MAP[i][j-1] != -1){
+				MAP[i][j] -= outflow[i][j];
+				MAP[i][j] += outflow[i][j-1];
+			}
+			if(j < C-1 && MAP[i][j+1] != -1){
+				MAP[i][j] -= outflow[i][j];
+				MAP[i][j] += outflow[i][j+1];
 			}
 		}
-	} 
+	}
 }
 
 int main()
 {
 	cin >> R >> C >> k >> m;
-	
+
 	for(int i=0 ; i<R ; i++)
 		for(int j=0 ; j<C ; j++)
 			cin >> MAP[i][j];
-			
+
 	while(m --)
 		f();
 	int mx = INT32_MIN;
@@ -61,6 +60,6 @@ int main()
 			mn = min(mn , MAP[i][j]);
 		}
 	}
-	
+
 	cout << mn << endl << mx;
 }

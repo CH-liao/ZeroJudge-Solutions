@@ -1,11 +1,12 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int n, m, ans = 0, mn = 1000000000, x, y;
+int n, m, mn = 1000000000, x, y;
+long long ans = 0;
 
 int main() {
     cin >> n >> m;
-    int a[n][m], b[n][m]={0};
+    int a[100][100], b[100][100]={0};
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> a[i][j];
