@@ -11,7 +11,7 @@ int main(){
     }
     int ans;
     ans=abs(a1-a2);
-    cout<<ans;
+    cout<<ans<<'\n';
     
     
 }

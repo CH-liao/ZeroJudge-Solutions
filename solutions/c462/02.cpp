@@ -34,5 +34,5 @@ int main()
         }
     }
 
-    cout << maxlen;
+    cout << maxlen << '\n';
 }

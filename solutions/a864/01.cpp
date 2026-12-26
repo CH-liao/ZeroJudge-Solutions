@@ -7,8 +7,8 @@ int main(int argc, char** argv) {
 	while (cin >> name && name != "END")
 	{
 		if (!(cin >> B >> V)) break;
-		printf("%s %.2lf", name.c_str(), B-V);
-		double d=B-V;
+		double d=lround((B-V)*100)/100.0;
+		printf("%s %.2lf", name.c_str(), d);
 		if     (d <-0.25) printf(" O");
 		else if(d < 0.0 ) printf(" B");
 		else if(d < 0.25) printf(" A");
