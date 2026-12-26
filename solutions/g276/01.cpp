@@ -5,44 +5,44 @@ int main() {
     int n,m,k;
     cin>>n>>m>>k;
     bool arr[n][m];
-    memset (arr, false, sizeof(arr)); //初始為0
+    memset (arr, false, sizeof(arr)); // Initialize to 0
 
     vector<pair<int,int>>locate(k);
     vector<pair<int,int>>move(k);
     for(int i=0;i<k;i++){
         cin>>locate[i].first>>locate[i].second>>move[i].first>>move[i].second;
-        arr[locate[i].first][locate[i].second] = true;  //把初始炸彈設定好
+        arr[locate[i].first][locate[i].second] = true;  // Place the initial bombs
     }
 
-    int dead = 0; //紀錄死亡次數
-    while(dead != k){ // 更改條件
+    int dead = 0; // Count deaths
+    while(dead != k){ // Updated loop condition
 
-        vector <pair<int, int> > bumps, safe; //使用兩個pair來儲存即將爆炸或即將設炸彈的座標
+        vector <pair<int, int> > bumps, safe; // Use two lists of coordinate pairs for bombs about to explode or be placed
 
         for(int i=0;i<locate.size();i++){
-            if (locate[i].first == -1 && locate[i].second == -1) continue; //如果都是-1代表死亡
+            if (locate[i].first == -1 && locate[i].second == -1) continue; // Two -1 coordinates indicate a dead demon king
 
             int x=locate[i].first,y=locate[i].second;
             int nx=x+move[i].first,ny=y+move[i].second;
 
             if(nx<0 || ny<0 || nx >=n || ny>=m){
-                locate[i] = {-1, -1}, ++ dead;  //設為死亡
+                locate[i] = {-1, -1}, ++ dead;  // Mark as dead
                 continue;
             }
 
             if (arr[nx][ny]){
-                locate[i] = {-1, -1}, ++ dead; //設為死亡
-                safe.emplace_back(nx, ny); //儲存即將解除炸彈的座標
-                //continue; 多餘的
+                locate[i] = {-1, -1}, ++ dead; // Mark as dead
+                safe.emplace_back(nx, ny); // Record where to defuse a bomb
+                // continue; Unnecessary here
             } else{
                 locate[i]={nx,ny};
-                bumps.emplace_back(nx, ny); //儲存即將放炸彈的座標
+                bumps.emplace_back(nx, ny); // Record where to place a bomb
             }
             
         }
         
-        for (auto S : safe) arr[S.first][S.second] = false; // 解除炸彈
-        for (auto S : bumps) arr[S.first][S.second] = true; // 放炸彈
+        for (auto S : safe) arr[S.first][S.second] = false; // Defuse bombs
+        for (auto S : bumps) arr[S.first][S.second] = true; // Place bombs
     }
     
     

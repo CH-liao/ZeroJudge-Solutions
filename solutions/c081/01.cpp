@@ -7,7 +7,7 @@ int main() {
     int c1, c2, c3;
 
     while (cin >> b1 >> g1 >> c1 >> b2 >> g2 >> c2 >> b3 >> g3 >> c3) {
-        int minmove = INT_MAX; // 最少移動次數
+        int minmove = INT_MAX; // Minimum number of moves
         string ans;
 
         // BCG

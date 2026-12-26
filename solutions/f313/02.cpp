@@ -13,9 +13,9 @@ void f()
 			else
 				reduce[i][j] = MAP[i][j] / k;
 		}
-	}  //上面是紀錄要離開的人數  如果 
+	}  // The loop above records how many people will leave.
 	
-	//如果旁邊有城市，把自己遷移人數扣掉，在加上遷入人數
+	// For each neighboring city, subtract those leaving and add those arriving.
 	for(int i=0 ; i<R ; i++){
 		for(int j=0 ; j<C ; j++){
 			if(MAP[i][j] == -1)
@@ -51,7 +51,7 @@ int main()
 			
 	while(m --)
 		f();
-	//找最大最小 
+	// Find the maximum and minimum
 	int mx = INT32_MIN;
 	int mn = INT32_MAX;
 	for(int i=0 ; i<R ; i++){

@@ -3,7 +3,7 @@ using namespace std;
 
 int m , n , h , r , c , t;
 int now = 0 , maxnum = INT_MIN;
-vector<vector<char> > MAP(101,vector<char>(101 , ' '));//@木樁 -橫線 |直線 +橫直線 
+vector<vector<char> > MAP(101,vector<char>(101 , ' '));// @ = post, - = horizontal, | = vertical, + = crossing
 
 void add(int x , int y)
 {	
@@ -18,7 +18,7 @@ void add(int x , int y)
 			}
 			break;	
 		}	
-	}//往下連線 
+	}// Connect downward
 	for(int i=x-1 ; i>=0 ; i--){
 		if(MAP[i][y] == '@')
 		{  
@@ -30,7 +30,7 @@ void add(int x , int y)
 			}
 			break;	
 		}	
-	}//往上連線 
+	}// Connect upward
 	for(int i=y+1 ; i<n ; i++){
 		if(MAP[x][i] == '@')
 		{
@@ -42,7 +42,7 @@ void add(int x , int y)
 			}
 			break;	
 		}
-	}//往右連線
+	}// Connect to the right
 	for(int i=y-1 ; i>=0 ; i--){
 		if(MAP[x][i] == '@')
 		{
@@ -54,7 +54,7 @@ void add(int x , int y)
 			}
 			break;	
 		}
-	}//往左連線 
+	}// Connect to the left
 } 
 
 void remove(int x , int y)
@@ -70,7 +70,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}	
-	}//往下連線 
+	}// Connect downward
 	for(int i=x-1 ; i>=0 ; i--){
 		if(MAP[i][y] == '@')
 		{  
@@ -82,7 +82,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}	
-	}//往上連線 
+	}// Connect upward
 	for(int i=y+1 ; i<n ; i++){
 		if(MAP[x][i] == '@')
 		{
@@ -94,7 +94,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}
-	}//往右連線
+	}// Connect to the right
 	for(int i=y-1 ; i>=0 ; i--){
 		if(MAP[x][i] == '@')
 		{
@@ -106,7 +106,7 @@ void remove(int x , int y)
 			}
 			break;	
 		}
-	}//往左連線
+	}// Connect to the left
 }
 
 int total()		

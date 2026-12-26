@@ -9,14 +9,14 @@ int main() {
     cin >> n >> m;
     map<string, int> M;
 
-    // 讀取第一組字串並計數
+    // Read and count the first set of strings
     for (int i = 0; i < n; i++) {
         string s;
         cin >> s;
         M[s]++;
     }
 
-    // 處理第二組字串
+    // Process the second set of strings
     for (int i = 0; i < m; i++) {
         string s;
         cin >> s;
@@ -25,7 +25,7 @@ int main() {
         }
     }
 
-    // 計算出現次數不為 0 的字串數量
+    // Count the strings with nonzero frequencies
     int count = 0;
     for (const auto& entry : M) {
         if (entry.second != 0) {

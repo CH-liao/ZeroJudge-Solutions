@@ -17,7 +17,7 @@ void DFS(int idx) {
 }
 
 inline int id(int x, int y) {
-    return x * m + y; //給他一個id
+    return x * m + y; // Assign a unique ID
 }
 
 signed main()

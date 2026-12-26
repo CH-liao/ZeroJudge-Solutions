@@ -7,10 +7,10 @@ int main() {
     memset(dp, 0, sizeof(dp));
     dp[0] = 1;
     
-    // 動態規劃計算 dp 陣列
+    // Fill the dp array using dynamic programming
     for (int i = 0; i < 3; i++) {
         for (int j = a[i]; j < 1000001; j++) {
-            dp[j] += dp[j - a[i]]; // 修正這行
+            dp[j] += dp[j - a[i]]; // Fix this line
         }
     }
     

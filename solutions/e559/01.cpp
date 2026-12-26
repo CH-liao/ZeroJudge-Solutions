@@ -25,9 +25,9 @@ signed main() {
         vector<int> dp(M + 1, false);
         dp[0] = true;
 
-        // 修正: dp 必須逆向更新
-        for (int j = 0; j < w.size(); j++) { // 已修正
-            for (int i = M; i >= w[j]; i--) { // 已修正
+        // The fix is to update dp in reverse order
+        for (int j = 0; j < w.size(); j++) { // Fixed
+            for (int i = M; i >= w[j]; i--) { // Fixed
                 dp[i] = dp[i] || dp[i - w[j]];
             }
         }

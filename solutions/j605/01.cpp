@@ -10,17 +10,17 @@ int main()
     int mn=INT_MIN;
     for(int i=0;i<n;i++){
         if(mn<b[i]){
-            mn=b[i];   //最高分數
-            x=a[i];      //最高次數
+            mn=b[i];   // Highest score
+            x=a[i];      // Attempt with the highest score
         }
     }
     for(int i=0;i<n;i++)
-        all++;    //總次數
+        all++;    // Total attempts
         
     int t=0;
     for(int i=0;i<n;i++){
         if(b[i]==-1)
-        t++;}   //-1出現次數
+        t++;}   // Number of times -1 occurs
     int sum;
     sum=mn-all-(t*2);
     if(sum>0)

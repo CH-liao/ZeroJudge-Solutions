@@ -3,7 +3,7 @@ using namespace std;
 
 int n , ans = 0;
 vector<vector<int> > M(11,vector<int>(11));
-vector<vector<bool> > ch(11,vector<bool>(11 , 0)); //0代表沒被拜訪過 
+vector<vector<bool> > ch(11,vector<bool>(11 , 0)); // 0 means unvisited
 const int dx[] = {0 , 1 , 0 , -1};
 const int dy[] = {1 , 0 , -1 , 0};
 

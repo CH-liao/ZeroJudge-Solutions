@@ -49,7 +49,7 @@ int main()
         }
         else
         {
-            // 使用 reverse_iterator 來逆序輸出 multiset 的元素
+            // Use a reverse iterator to print the multiset in reverse order
             for (auto it = a.rbegin(); it != a.rend(); ++it)
             {
                 cout << *it << " ";

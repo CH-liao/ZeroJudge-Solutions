@@ -6,6 +6,6 @@ int main()
     getline(cin,a);
     getline(cin,b);
     cout<<a<<" and "<<b<<" sitting in the tree"<<endl;
-   // (女孩名) and (男孩名) sitting in the tree
+   // (girl's name) and (boy's name) sitting in the tree
     
 }

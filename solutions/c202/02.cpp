@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-// 計算兩個數字的最大公因數
+// Find the greatest common divisor of two numbers
 long long gcd(long long a, long long b) {
     while (b != 0) {
         long long temp = b;
@@ -15,9 +15,9 @@ int main() {
     int n;
     cin >> n;
 
-    // 讀取 n 個正整數並計算它們的最大公因數
+    // Read n positive integers and compute their greatest common divisor
     long long result;
-    cin >> result;  // 先讀取第一個數字作為起始值
+    cin >> result;  // Start with the first number
 
     for (int i = 1; i < n; ++i) {
         long long num;
@@ -25,7 +25,7 @@ int main() {
         result = gcd(result, num);
     }
 
-    // 輸出最大公因數
+    // Print the greatest common divisor
     cout << result << endl;
 
     return 0;

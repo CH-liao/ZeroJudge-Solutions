@@ -23,7 +23,7 @@ int main()
 		if(x + dx[op] >= 0 && x + dx[op] < m && y + dy[op] >= 0 && y + dy[op] < n){
 			x += dx[op];
 			y += dy[op]; 
-		}				//條件符合再移動 
+		}				// Move only if the conditions hold
 		
 		cout << a[x][y];
 		ans.insert(a[x][y]);	

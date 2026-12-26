@@ -7,15 +7,15 @@ bool c(int a, int b) {
     int a1 = a % 10;
     int b1 = b % 10;
     if (a1 != b1) 
-        return a1 < b1; //個位數小的在前面
+        return a1 < b1; // Put the smaller units digit first
     else 
-        return a > b;   //個位數相同，值大的在前面
+        return a > b;   // For equal units digits, put the larger number first
 }
 
 int main() 
 {
     while (cin >> n) {
-        if (n == 0) break; // 遇到 n 為 0 表示結束
+        if (n == 0) break; // Stop when n is zero
         vector<int> nums(n);
         
         for (int i = 0; i < n; ++i) {

@@ -14,7 +14,7 @@ int main()
 	int n , m;
 	while(cin >> n >> m)
 	{
-		int a = f(n); //n階層 
+		int a = f(n); // n factorial
 		int b = f(m);
 		int c = f(n - m);
 		cout << a / (b * c) << "\n";

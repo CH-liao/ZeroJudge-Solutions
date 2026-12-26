@@ -25,7 +25,7 @@ int main()
   }
   else if (localTime->tm_sec / 10 == 3)
   {
-    cout << "世界，您好！";
+    cout << "\344\270\226\347\225\214\357\274\214\346\202\250\345\245\275\357\274\201";
   }
   else if (localTime->tm_sec / 10 == 4)
   {
@@ -33,5 +33,5 @@ int main()
   }
 }
 
-// # 注意
-// 請在電腦時間秒數為 0秒~10秒的時候送出
+// # Note
+// Submit when the computer clock shows 0 to 10 seconds past the minute.

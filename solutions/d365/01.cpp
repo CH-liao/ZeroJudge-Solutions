@@ -47,11 +47,11 @@ void BFS(int x, int y) {
 }
 
 bool cmp(pair <char, int> a, pair <char, int> b) {
-    // 條件一：如果次數不相同，次數較大的排前面
+    // Sort by frequency in descending order
     if (a.second != b.second) {
         return a.second > b.second;
     }
-    // 條件二：如果次數相同，字母順序較小的排前面（a 到 z）
+    // Break ties alphabetically (a to z)
     return a.first < b.first;
 }
 

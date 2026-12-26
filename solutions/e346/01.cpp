@@ -10,12 +10,12 @@ int main()
     long long n;
     cin >> n;
     
-    vector<long long> a(n + 1); // 使用 vector 動態分配記憶體
+    vector<long long> a(n + 1); // Use a vector to allocate memory dynamically
     
     for (int i = 1; i <= n; ++i)
         cin >> a[i];
     
-    // 建立前綴和表格
+    // Build the prefix sum table
     vector<long long> prefix_sum(n + 1, 0);
     for (int i = 1; i <= n; ++i) {
         prefix_sum[i] = prefix_sum[i - 1] + a[i];
@@ -28,7 +28,7 @@ int main()
         long long c, b;
         cin >> c >> b;
         
-        // 查詢區間和
+        // Query the range sum
         long long sum = prefix_sum[b] - prefix_sum[c - 1];
         
         cout << sum << "\n";

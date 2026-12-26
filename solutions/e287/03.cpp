@@ -3,7 +3,7 @@ using namespace std;
 
 int n, m, x, y, mn = INT_MAX;
 int M[101][101];
-bool visits[101][101]; //用來記錄有沒有走過visits[x][y]
+bool visits[101][101]; // visits[x][y] records whether the cell has been visited
 const int dx[4] = {0, 1, 0, -1};  
 const int dy[4] = {1, 0, -1, 0};  
 // const int dxy[4][2] = {{0, 1,}, {1, 0}, {0, -1}, {-1, 0}};  

@@ -13,12 +13,12 @@ int main() {
         cin >> fruits[i];
     }
 
-    // 使用最小堆（优先队列）来存储果堆的重量
+    // Store the weights of fruit piles in a min-heap (priority queue)
     priority_queue<int, vector<int>, greater<int>> minHeap(fruits.begin(), fruits.end());
 
     long long totalCost = 0;
 
-    // 每次合并最小的两堆果子，直到只剩下一堆
+    // Merge the two lightest piles until only one remains
     while (minHeap.size() > 1) {
         int first = minHeap.top();
         minHeap.pop();

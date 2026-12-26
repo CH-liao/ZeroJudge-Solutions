@@ -3,15 +3,15 @@
 #include <algorithm>
 using namespace std;
 
-// 自訂比較函式，用於排序
+// Custom comparator for sorting
 bool customCompare(int a, int b) {
     int a_units = a % 10;
     int b_units = b % 10;
     
     if (a_units != b_units) {
-        return a_units < b_units; // 個位數小的在前面
+        return a_units < b_units; // Put the smaller units digit first
     } else {
-        return a > b; // 個位數相同，值大的在前面
+        return a > b; // For equal units digits, put the larger number first
     }
 }
 
@@ -19,19 +19,19 @@ int main() {
     int n;
     
     while (cin >> n) {
-        if (n == 0) break; // 遇到 n 為 0 表示結束
+        if (n == 0) break; // Stop when n is zero
         
         vector<int> nums(n);
         
-        // 讀入 n 個數字
+        // Read n numbers
         for (int i = 0; i < n; ++i) {
             cin >> nums[i];
         }
         
-        // 使用自訂比較函式進行排序
+        // Sort with the custom comparator
         sort(nums.begin(), nums.end(), customCompare);
         
-        // 輸出排序後的結果
+        // Print the sorted numbers
         for (int i = 0; i < n; ++i) {
             cout << nums[i];
             if (i != n - 1) {

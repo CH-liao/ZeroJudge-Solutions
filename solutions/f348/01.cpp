@@ -15,7 +15,7 @@ int main()
 {
     int n;
     cin >> n;
-    int n1 = 0;  //比n還小的完全偶數
+    int n1 = 0;  // A number below n with only even digits
     int n2 ;
     if(judge(n))
         cout << "0";

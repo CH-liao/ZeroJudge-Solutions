@@ -2,12 +2,12 @@
     #include <vector>
     using std::vector;
 
-    struct man{ //應該要大寫才對 忘記改
+    struct man{ // I forgot to capitalize the struct name
         int y;
         int x;
         int dy;
         int dx;
-        bool onGrid; //是否在場
+        bool onGrid; // Whether the player is still on the grid
     };
     vector<vector<int>> bomber;
     vector<man> vman;
@@ -18,7 +18,7 @@
 
     int moveMan(){
         int manCount=0;
-        for(auto &man:vman){ //記得要&!!
+        for(auto &man:vman){ // Remember the &!!
             if(man.onGrid==1){
                 manCount+=1;
                 bomber[man.y][man.x]=1;
@@ -34,11 +34,11 @@
             if(man.onGrid==1){
                 if(bomber[man.y][man.x]!=0){
                     man.onGrid=0;
-                    bomber[man.y][man.x]=-1;// 0=無炸彈 1=有炸彈 -1=上面有人 準備被引爆
+                    bomber[man.y][man.x]=-1;// 0 = no bomb, 1 = bomb, -1 = someone stepped on the bomb and it will explode
                 }
             }
         }
-        for(int i=0;i<=bomber.size()-1;i++){ // 引爆炸彈
+        for(int i=0;i<=bomber.size()-1;i++){ // Detonate bombs
             for(int j=0;j<=bomber[0].size()-1;j++){
                 if(bomber[i][j]==-1){
                     bomber[i][j]=0;

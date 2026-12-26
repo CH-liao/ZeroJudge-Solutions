@@ -13,7 +13,7 @@ int main()
     int ans = 0;
 
     for(int i = 0; i < n; i++) {
-        if(a[i] == 0) { // 只有當圍籬壞掉時進行修補
+        if(a[i] == 0) { // Repair only broken sections of the fence
             if(i == 0) {
                 ans += a[i+1];
             } else if(i == n-1) {

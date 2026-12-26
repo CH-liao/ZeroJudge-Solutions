@@ -8,7 +8,7 @@ void f(){
 			if(city[i][j]==-1)  data[i][j]=-1;          //R=2 C=3 k=4 m=1
 			else data[i][j]=city[i][j]/k;               //00 01 02 
 		}	                                            //10 11 12
-	} //計算遷出人口數
+	} // Count the people moving out
 	for(int i=0;i<R;i++){
 		for(int j=0;j<C;j++){
 			if(data[i][j]==-1) 

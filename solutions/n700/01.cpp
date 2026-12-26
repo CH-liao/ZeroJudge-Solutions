@@ -5,7 +5,7 @@ int n,m,r,c;
 char board[32][32];
 char display[32][32];
 
-int around(int x, int y)//判斷周圍地雷數
+int around(int x, int y)// Count adjacent mines
 {
     int cnt=0;
     for(int a=x-1;a<=x+1;a++)
@@ -18,7 +18,7 @@ int around(int x, int y)//判斷周圍地雷數
     return cnt;
 }
 
-void touch(int x, int y)//點擊
+void touch(int x, int y)// Click a square
 {
     if(around(x,y) == 0)
     {

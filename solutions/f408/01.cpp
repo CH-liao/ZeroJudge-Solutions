@@ -5,7 +5,7 @@ int main()
 {
     int n;
     cin>>n;
-    int a[n]; //地址
+    int a[n]; // Addresses
     for(int i=0;i<n;i++)
         cin>>a[i];
     int b[n];

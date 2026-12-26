@@ -21,11 +21,11 @@ int main(){
 	long long now=0;
 	vector<long long> a;
 	while (cin>>s){
-		//ascii碼-48=數字
+		// Subtract 48 from the ASCII code to get the digit
 		while(ptr<=9){
-			//調整數字 
+			// Append the next digit
 			now=now*10+int(s[ptr])-48;
-			//判斷質數
+			// Test for primality
 			if (prime(now)){
 				a.push_back(now);
 				now=0;

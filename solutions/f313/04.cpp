@@ -12,9 +12,9 @@ int main()
             cin >> city[i][j];
     
     while(m--) {
-        vector<vector<int>> data(r, vector<int>(c, 0)); // 遷移人數初始化為0
+        vector<vector<int>> data(r, vector<int>(c, 0)); // Initialize migration counts to 0
         
-        // 紀錄每個區域的遷移人數
+        // Record how many people move from each region
         for(int i = 0; i < r; ++i) {
             for(int j = 0; j < c; ++j) {
                 if(city[i][j] != -1)
@@ -22,9 +22,9 @@ int main()
             }   
         }
         
-        vector<vector<int>> newcity = city; // 複製一個新城市狀態
+        vector<vector<int>> newcity = city; // Copy the current city grid
         
-        // 更新城市狀態
+        // Update the city grid
         for(int i = 0; i < r; ++i) {
             for(int j = 0; j < c; ++j) {
                 if(city[i][j] == -1)
@@ -50,7 +50,7 @@ int main()
                 }
             }
         }
-        city = newcity; // 更新城市狀態
+        city = newcity; // Update the city grid
     }
     
     int mx = INT_MIN, mn = INT_MAX;

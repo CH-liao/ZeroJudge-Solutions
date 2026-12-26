@@ -5,7 +5,7 @@ int main()
 {
     string n;
     cin >> n;
-    int size = n.length();    //T → A，A → U，G → C，C → G
+    int size = n.length();    // T -> A, A -> U, G -> C, C -> G
     for(int i=0 ; i<size ; i++){
         if(n[i] == 'T')
             n[i] = 'A';

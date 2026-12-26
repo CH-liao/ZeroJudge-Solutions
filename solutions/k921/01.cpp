@@ -12,9 +12,9 @@ int main()
 	sort(vec.begin() , vec.end() );
 	long long sum = 0;
 	for(int i=vec.size()-1 ; i>=0; i--){
-		cout << vec[i].first << "元鈔票共有" << vec[i].second << "張" << endl;
+		cout << vec[i].first << "\345\205\203\351\210\224\347\245\250\345\205\261\346\234\211" << vec[i].second << "\345\274\265" << endl;
 		sum += vec[i].first * vec[i].second;
 	}
-	cout << "總共有" << sum << "元" ;
+	cout << "\347\270\275\345\205\261\346\234\211" << sum << "\345\205\203" ;
 	
 }

@@ -2,17 +2,17 @@
 using namespace std;
 
 long long modExp(long long B, long long P, long long M) {
-    long long R = 1;  // 初始化結果為1
-    B = B % M;  // 先將基數取模
+    long long R = 1;  // Initialize the result to 1
+    B = B % M;  // Reduce the base modulo M
 
     while (P > 0) {
-        // 如果P的當前位是1
+        // If the current bit of P is 1
         if (P % 2 == 1) {
             R = (R * B) % M;
         }
-        // 將B平方後取模
+        // Square B and reduce modulo M
         B = (B * B) % M;
-        // 將P右移一位
+        // Shift P one bit to the right
         P = P / 2;
     }
     return R;

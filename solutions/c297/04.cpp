@@ -1,8 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int ans = 0; // 代表總分數
-int base[4] = {0, 0, 0, 0}; // 初始化壘包
+int ans = 0; // Total runs
+int base[4] = {0, 0, 0, 0}; // Initialize the bases
 
 int convert(string s) {
     if (s == "1B") return 1;
@@ -12,7 +12,7 @@ int convert(string s) {
     if (s == "FO") return 0;
     if (s == "SO") return 0;
     if (s == "HR") return 4;
-    return -1; // 若輸入不是以上的值，返回-1表示錯誤
+    return -1; // Return -1 to signal an unrecognized input
 }
 
 void HR() {
@@ -42,9 +42,9 @@ void R(int c) {
 
 int main() {
     int player = 9;
-    int times[10]; // 打擊次數
-    vector<vector<int>> op(10); // 使用vector來存儲每位球員的打擊結果
-    memset(base, 0, sizeof(base)); // 壘包初始值設為0
+    int times[10]; // Number of plate appearances
+    vector<vector<int>> op(10); // Use a vector to store each player's batting results
+    memset(base, 0, sizeof(base)); // Set all bases to zero
 
     for (int i = 1; i <= 9; i++) {
         cin >> times[i];
@@ -56,8 +56,8 @@ int main() {
     }
 
     int out;
-    cin >> out; // 最多出局數
-    int sum = 0; // 計算當前出局數
+    cin >> out; // Maximum number of outs
+    int sum = 0; // Count the outs so far
 
     int p = 0;
 
@@ -68,7 +68,7 @@ int main() {
                     case 0:
                         sum++;
                         if (sum % 3 == 0) {
-                            // 清空壘包
+                            // Clear the bases
                             memset(base, 0, sizeof(base));
                         }
                         break;
@@ -81,7 +81,7 @@ int main() {
                         R(op[i][p]);
                         break;
                     case -1:
-                        continue; // 略過無效值
+                        continue; // Skip invalid values
                 }
             }
         }

@@ -4,25 +4,25 @@ using namespace std;
 
 int main() {
     string x, y;
-    cin >> x >> y; // 讀取兩個數字的字符串表示
+    cin >> x >> y; // Read the two numbers as strings
 
-    string combined = x + y; // 合併兩個數字字符串
+    string combined = x + y; // Concatenate the two digit strings
 
     int oddSum = 0, evenSum = 0;
     for (int i = 0; i < combined.size(); ++i) {
         if (i % 2 == 0) {
-            oddSum += combined[i] - '0'; // 累加奇數位的數字
+            oddSum += combined[i] - '0'; // Add the digit in this odd position
         } else {
-            evenSum += combined[i] - '0'; // 累加偶數位的數字
+            evenSum += combined[i] - '0'; // Add the digit in this even position
         }
     }
 
-    int difference = abs(oddSum - evenSum); // 計算奇數位和偶數位總和的差
+    int difference = abs(oddSum - evenSum); // Find the absolute difference between the odd and even position sums
 
     if (difference % 11 == 0) {
-        cout << "Yes" << endl; // 如果差是 0 或 11 的倍數，輸出 Yes
+        cout << "Yes" << endl; // Print Yes if the difference is zero or a multiple of 11
     } else {
-        cout << "No" << endl; // 否則，輸出 No
+        cout << "No" << endl; // Otherwise, print No
     }
 
     return 0;

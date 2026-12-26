@@ -4,12 +4,12 @@ using namespace std;
 long long ans = 0;	
 long long k , n;
 string price[3]; //one two three
-string a; //目前對獎號碼 
+string a; // Number being checked for a prize
 
 int priceone(int z)
 {		
 	if(a == price[z])
-		return 500000;		//最高獎項 	
+		return 500000;		// Top prize
 							// k = 9
 	bool check = 1;			// 0 1 2 3 4 5 6 7 5
 	for(int i=k-1 ; i>1 ; i--)

@@ -2,15 +2,15 @@
 using namespace std;
 
 int n,m,k;
-int dead = 0;  //紀錄魔王死亡數量 
+int dead = 0;  // Count the dead demon kings
 vector <pair<int, int>> bump;
 vector <pair<int, int>> pass;
 
 int main()
 {
 	cin >> n >> m >> k;
-	int MAP[n][m];					//n*m的地圖 
-	memset(MAP , 0 , sizeof(MAP));  //當MAP[i][j] = 1代表有炸彈
+	int MAP[n][m];					// n by m grid
+	memset(MAP , 0 , sizeof(MAP));  // MAP[i][j] = 1 means there is a bomb here
 	
 	int r[k],c[k],s[k],t[k]; 
 	for(int i=0 ; i<k ; i++) {
@@ -18,7 +18,7 @@ int main()
 		MAP[ r[i] ][ c[i] ] = 1;
 	}
 	
-	while(dead != k){ //當dead尺寸不等於魔王數量 
+	while(dead != k){ // While fewer than k demon kings have died
 		for(int i=0 ; i<k ; i++){
 			if(r[i] == -1 && c[i] == -1)
 				continue;
@@ -30,7 +30,7 @@ int main()
 				c[i] = -1;
 				dead ++;
 			}
-		}					//計算移動的位置 
+		}					// Calculate the new position
 		
 		for(int i=0 ; i<k ; i++){
 			if(r[i] == -1 && c[i] == -1)

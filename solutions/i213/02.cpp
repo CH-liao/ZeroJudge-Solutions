@@ -17,20 +17,20 @@ int main(){
                 scanf("%d", &x);
                 stk.push(x);
                 break;
-                //若k=1，將x加入stack
+                // If k = 1, push x onto the stack
 
             case 2:
                 if(stk.empty()) printf("-1\n");
                 else printf("%d\n", stk.top());
                 break;
-                //若k=2且stack是空的，輸出-1；若不是空的，輸出最上層的數
+                // If k = 2, print the top value or -1 if the stack is empty
 
             case 3:
                 if(!stk.empty()){
                 stk.pop();
                 break;
                 }
-                //若k=3且stack不是空的，刪除最上層的數
+                // If k = 3 and the stack is nonempty, pop the top value
         }
     }
     return 0;

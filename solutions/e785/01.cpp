@@ -24,7 +24,7 @@ int main()
         string s;
         getline(cin, s);
         cout << endl;
-        // 檢查查詢的鍵是否存在於 map 中
+        // Check whether the map contains the requested key
         if(a.find(s) != a.end()) 
         {
             cout << a[s] << endl;

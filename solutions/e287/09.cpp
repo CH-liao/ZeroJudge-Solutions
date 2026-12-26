@@ -4,20 +4,20 @@ using namespace std;
 int n, m, mn = INT_MAX, nx, ny, sum = 0;
 const int dz[2][4] = {{0, 1, 0, -1},{1, 0, -1, 0}};
 
-// 檢查座標 (x, y) 是否在矩陣內
+// Check whether (x, y) is inside the matrix
 bool in(int x, int y) {
     return x >= 0 && y >= 0 && x < n && y < m;
 }
 
 int main() {
-    // 讀取 n 和 m 的值
+    // Read n and m
     cin >> n >> m;
     
-    // 宣告和初始化矩陣 M 和 visits
+    // Declare and initialize M and visits
     int M[n][m];
     vector<vector<bool>> visits(n, vector<bool>(m, 0));
     
-    // 讀取矩陣值並找到最小值的位置
+    // Read the matrix and locate the minimum value
     for(int i = 0; i < n; i++) {
         for(int j = 0; j < m; j++) {
             cin >> M[i][j];
@@ -29,7 +29,7 @@ int main() {
         }
     }
     
-    // 初始化第一個最小值的位置
+    // Start at the first minimum
     visits[nx][ny] = true;
     sum = M[nx][ny];
     
@@ -37,7 +37,7 @@ int main() {
         int local_min = INT_MAX;
         int next_x = -1, next_y = -1;
 
-        // 找到四周最小值
+        // Find the smallest neighboring value
         for(int i = 0; i < 4; i++) {
             int x = nx + dz[0][i], y = ny + dz[1][i];
             if(in(x, y) && !visits[x][y]) {
@@ -49,16 +49,16 @@ int main() {
             }
         }
         
-        // 如果無法找到新的最小值，退出迴圈
+        // Stop if no new minimum is available
         if(next_x == -1 && next_y == -1) break;
         
-        // 更新訪問狀態和總和
+        // Mark the cell as visited and update the sum
         nx = next_x;
         ny = next_y;
         visits[nx][ny] = true;
         sum += M[nx][ny];
     }
     
-    // 輸出結果
+    // Print the result
     cout << sum;
 }

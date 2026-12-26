@@ -1,11 +1,11 @@
 #include <iostream>
 #include <string>
 using namespace std;
-int up(int a,int n);//取得比a小的最大的n的倍數
+int up(int a,int n);// Find the largest multiple of n at or below a
 
-int low(int a,int n);//取得比a大的最小的n的倍數
-int arr_find(string a);//取得月份
-string month[]= {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November","December"};//字典
+int low(int a,int n);// Find the smallest multiple of n at or above a
+int arr_find(string a);// Look up the month number
+string month[]= {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November","December"};// Month lookup table
 int main(){
     int n;
     cin >> n;

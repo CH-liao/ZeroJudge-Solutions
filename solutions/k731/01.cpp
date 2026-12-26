@@ -3,7 +3,7 @@ using namespace std;
 int main()
 {
     int n;
-    int x[1000],y[1000],right=0,left=0,turn=0,d=0;     //0是右邊 1是北 2西 3南
+    int x[1000],y[1000],right=0,left=0,turn=0,d=0;     // 0 east, 1 north, 2 west, 3 south
     x[0]=0;y[0]=0,
     cin>>n;
     for(int i=1;i<=n;i++)

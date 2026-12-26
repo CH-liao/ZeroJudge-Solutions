@@ -13,10 +13,10 @@ int main(){IOS;
       getline(cin,s);
       stringstream ss(s);
       int a;
-      int k=0; //中毒次數
+      int k=0; // Number of times poisoned
       while(ss>>a){
          m-=k*n;
-         if(m<=0){ //先檢查中毒後是否<0
+         if(m<=0){ // Check whether the rabbit survived the poison
             cout<<"bye~Rabbit\n";
             break;
          }
@@ -27,7 +27,7 @@ int main(){IOS;
             m-=w;
             k++;
          }
-         if(m<=0){ //吃完東西後是否<0
+         if(m<=0){ // Check whether the rabbit survived the meal
             cout<<"bye~Rabbit\n";
             break;
          }

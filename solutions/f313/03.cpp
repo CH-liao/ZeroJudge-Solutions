@@ -14,13 +14,13 @@ void f()
 			else
 				reduce[i][j] = MAP[i][j] / k;
 		}
-	}  //紀錄要離開的人數  
+	}  // Record how many people will leave
 	
 	for(int i=0 ; i<R ; i++){
 		for(int j=0 ; j<C ; j++){
 			if(MAP[i][j] == -1)
 				continue;
-			//如果旁邊有城市，把自己遷移人數扣掉，在加上遷入人數
+			// For each neighboring city, subtract those leaving and add those arriving.
 			if(i > 0 && MAP[i-1][j] > 0){
 				MAP[i][j] -= reduce[i][j];
 				MAP[i][j] += reduce[i-1][j];

@@ -15,7 +15,7 @@ int main() {
     }
     
     while (a.size() > 1) {
-        if ((a.front() & 1) == 0) { // 檢查第一個元素是否為偶數
+        if ((a.front() & 1) == 0) { // Check whether the first element is even
             a.push_back(a.front());
             a.pop_front();
             a.pop_front();

@@ -2,7 +2,7 @@
 using namespace std;
 int main()
 {
-      ios::sync_with_stdio(0);    //IO優化
+      ios::sync_with_stdio(0);    // Speed up I/O
     cin.tie(0);
     string a;
     cin>>a;

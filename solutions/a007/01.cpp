@@ -4,7 +4,7 @@ using namespace std;
 int main(){
 	ios_base::sync_with_stdio(0);
 	cin.tie(0);
-	int primes[5000],t=0,root; //primes[5000]存放2到2147483647的質數 
+	int primes[5000],t=0,root; // Store prime divisors for testing numbers from 2 to 2147483647
 	bool b=1;
 	root=sqrt(2147483647);
 	for(int i=2;i<=root;i++){
@@ -16,7 +16,7 @@ int main(){
 			}		
 			
 		}
-		if(b) primes[t++]=i;//建表
+		if(b) primes[t++]=i;// Build the prime table
 	}
 	
 	int n;
@@ -30,7 +30,7 @@ int main(){
 				break;
 			}
 		}
-		cout << (ok ? "質數" : "非質數") << "\n";
+		cout << (ok ? "\350\263\252\346\225\270" : "\351\235\236\350\263\252\346\225\270") << "\n";
 	}
 	return 0;
 }

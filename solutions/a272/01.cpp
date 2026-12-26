@@ -10,7 +10,7 @@ int main(int argc, char** argv) {
 	for(int i=3;i<20017;i++){
 		s[i]=s[i-1]+s[i-2];
 		s[i]%=10007;
-	}//DP解題
+	}// Dynamic programming solution
 	int n;
 	while(cin>>n){
 		n%=20016;//because 20016 is recycled;

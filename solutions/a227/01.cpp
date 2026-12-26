@@ -2,25 +2,25 @@
 
 using namespace std;
 
-// 漢諾塔函式
+// Tower of Hanoi function
 void hanoi(int n, char A, char B, char C) {
-    // 基本情況：只需移動一個圓盤
+    // Base case: move a single disk
     if (n == 1) {
         cout << "Move ring " << n << " from " << A << " to " << C << endl;
     } 
-    // 遞迴情況：將 n-1 個圓盤移動到輔助塔，然後將第 n 個圓盤移動到目標塔，最後將 n-1 個圓盤從輔助塔移動到目標塔
+    // Recursive case: move n-1 disks to the spare peg, move disk n to the destination, then move the n-1 disks onto it
     else {
-        hanoi(n - 1, A, C, B); // 將 n-1 個圓盤從 A 移到 B，借助 C
-        cout << "Move ring " << n << " from " << A << " to " << C << endl; // 將第 n 個圓盤從 A 移到 C
-        hanoi(n - 1, B, A, C); // 將 n-1 個圓盤從 B 移到 C，借助 A
+        hanoi(n - 1, A, C, B); // Move n-1 disks from A to B using C
+        cout << "Move ring " << n << " from " << A << " to " << C << endl; // Move disk n from A to C
+        hanoi(n - 1, B, A, C); // Move n-1 disks from B to C using A
     }
 }
 
 int main() {
     int n;
-    // 不斷讀取輸入的圓盤數量
+    // Keep reading disk counts
     while (cin >> n) {
-        hanoi(n, 'A', 'B', 'C'); // 執行漢諾塔算法
-        cout << endl; // 每次輸出完一組結果後換行
+        hanoi(n, 'A', 'B', 'C'); // Solve the Tower of Hanoi
+        cout << endl; // Print a blank line after each case
     }
 }

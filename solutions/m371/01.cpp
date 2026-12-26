@@ -4,7 +4,7 @@ using namespace std;
 int n , m;
 int sum = 0;
 int MAP[41][41];
-bool check[41][41] = {0}; //1代表已被消除 
+bool check[41][41] = {0}; // 1 means the card has been removed
 bool add = 0;
 
 void remove(int x , int y)

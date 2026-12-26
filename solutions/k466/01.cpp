@@ -1,13 +1,13 @@
-#include<iostream>//k466. 成績分析 (Analysis)
+#include<iostream>// k466. Grade Analysis
 using namespace std;
 int main(){
 int n,m;
 cin>>n>>m;
-int p[n+1]={}/*progress(進步)*/,g[n+1]={}/*regress(退步)*/;
+int p[n+1]={}/*progress*/,g[n+1]={}/*regress*/;
 for(int i=1;i<=n;i++){
-int score; cin>>score;//上次分 
+int score; cin>>score;// Previous score
 for(int j=2;j<=m;j++){
-int s; cin>>s;//下次分 
+int s; cin>>s;// Next score
 if(s>score) p[i]+=(s-score);
 else if(score>s) g[i]+=(score-s);
 score=s;

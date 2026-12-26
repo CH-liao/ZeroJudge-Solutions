@@ -1,14 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// 比較兩個大數字串大小
+// Compare two large integers represented as strings
 bool isSmaller(string a, string b) {
     if (a.length() != b.length()) 
         return a.length() < b.length();
     return a < b;
 }
 
-// 大數相減（a - b），保證 a >= b
+// Subtract large integers (a - b), assuming a >= b
 string bigSubtract(string a, string b) {
     string res = "";
     int n = a.length(), m = b.length();

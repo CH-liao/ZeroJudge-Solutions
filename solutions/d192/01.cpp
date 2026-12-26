@@ -2,11 +2,11 @@
 using namespace std;
 
 int josephus(int n, int k) {
-    int survivor = 0; // 初始幸存者位置（從0開始）
+    int survivor = 0; // Initial survivor position (zero-based)
     for (int i = 1; i <= n; i++) {
         survivor = (survivor + k) % i;
     }
-    return survivor + 1; // 將0基索引轉換為1基索引
+    return survivor + 1; // Convert from zero-based to one-based indexing
 }
 
 int main() {

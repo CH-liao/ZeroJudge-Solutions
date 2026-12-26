@@ -3,7 +3,7 @@
 using namespace std;
 
 int main(){
-    int k,x1,x2,y1,y2,p=0,v;//k是生命 p是位置 v是右移
+    int k,x1,x2,y1,y2,p=0,v;// k is health, p is position and v is the distance to move right
     cin>>k>>x1>>y1>>x2>>y2;
     while(k>0){
             p+=k;

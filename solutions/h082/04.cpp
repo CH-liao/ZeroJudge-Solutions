@@ -5,7 +5,7 @@ using namespace std;
 #define int long long int
 
 int n, m;
-vector<pair<pair<int, int>, pair<int, int>>> arr; // 戰力，應變力，輸，編號
+vector<pair<pair<int, int>, pair<int, int>>> arr; // Strength, adaptability, losses, ID
 
 void change(int &a, int &b, int &c, int &d) {
     a += c * d / (2 * b);

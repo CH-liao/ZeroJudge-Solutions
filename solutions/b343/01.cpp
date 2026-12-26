@@ -3,7 +3,7 @@ using namespace std;
 
 int T, n, m, l, ans;
 vector <int> gri[10005];
-bool visits[10005] = {false}; //倒下為true
+bool visits[10005] = {false}; // True if the domino has fallen
 
 void DFS(int x) {
     visits[x] = true;

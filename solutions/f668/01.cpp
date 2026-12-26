@@ -3,22 +3,22 @@ using namespace std;
 
 int main() {
     int n, m;
-    cin >> n >> m;  // 輸入節點數 n 和邊數 m
-    vector<vector<int>> a(n+1); // 動態分配鄰接表向量
-    for (int i = 0; i < m; i++) { // 讀取 m 條邊
+    cin >> n >> m;  // Read the number of vertices n and edges m
+    vector<vector<int>> a(n+1); // Allocate the adjacency lists dynamically
+    for (int i = 0; i < m; i++) { // Read m edges
         int u, v;
         cin >> u >> v;
-        a[u].push_back(v); // 將 v 加入 u 的鄰接表
-        a[v].push_back(u); // 將 u 加入 v 的鄰接表
+        a[u].push_back(v); // Add v to u's adjacency list
+        a[v].push_back(u); // Add u to v's adjacency list
     }
     for (int i = 1; i <= n; i++) {
-        sort(a[i].begin(), a[i].end()); // 將每個節點的鄰接點排序
+        sort(a[i].begin(), a[i].end()); // Sort each vertex's neighbors
     }
 
     for (int i = 1; i <= n; i++) {
         cout << i << ": ";
         for (int j : a[i])
-            cout << j << " "; // 輸出每個節點的鄰接點
+            cout << j << " "; // Print each vertex's neighbors
         cout << endl;
     }
     return 0;

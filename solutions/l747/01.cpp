@@ -1,15 +1,15 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// 使用 BFS 查找最短路徑
+// Find the shortest path with BFS
 int bfs(const unordered_map<string, vector<string>>& gr, const string& st, const string& en) {
     if (st == en) return 0;
 
     if (gr.find(st) == gr.end() || gr.find(en) == gr.end()) {
-        return -1; // 起始或目標節點不存在於圖中
+        return -1; // The start or destination node is missing from the graph
     }
 
-    queue<pair<string, int>> q; // 第一個元素是節點名稱，第二個元素是步數
+    queue<pair<string, int>> q; // Store the node name first and the step count second
     unordered_set<string> vis;
     q.push({st, 0});
     vis.insert(st);
@@ -27,7 +27,7 @@ int bfs(const unordered_map<string, vector<string>>& gr, const string& st, const
         }
     }
 
-    return -1; // 無法到達
+    return -1; // Destination unreachable
 }
 
 int main() {
@@ -37,17 +37,17 @@ int main() {
     unordered_map<string, vector<string>> gr;
     string s, p;
 
-    // 讀取連線資料
+    // Read the connections
     for (int i = 0; i < T; ++i) {
         cin >> s >> p;
         gr[s].push_back(p);
         gr[p].push_back(s);
     }
 
-    // 讀取查詢資料
+    // Read the query
     cin >> s >> p;
 
-    // 確保節點存在
+    // Check that the nodes exist
     if (gr.find(s) == gr.end() || gr.find(p) == gr.end()) {
         cout << "False" << endl;
         return 0;

@@ -10,4 +10,4 @@ int main()
         c++;
     }cout<<c;
 }
- //西元年被4整除且不被100整除，或被400整除者即為閏年
+ // A leap year is divisible by 4 but not by 100, or divisible by 400.

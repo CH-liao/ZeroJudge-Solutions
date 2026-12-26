@@ -2,7 +2,7 @@
 #include <cmath>
 using namespace std;
 
-// 判斷一個數字是否為質數
+// Check whether a number is prime
 bool isPrime(int n) {
     if (n <= 1) return false;
     if (n <= 3) return true;

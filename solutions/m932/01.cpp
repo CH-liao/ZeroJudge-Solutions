@@ -20,7 +20,7 @@ int main()
 			cin>>a[i][j];
 		
 	for(int i=0;i<k;i++){
-		cin>>op;                    //0 右上; 1 右邊; 2 右下; 3 左下; 4 是往左邊; 5 是往左上
+		cin>>op;                    // 0 up right, 1 right, 2 down right, 3 down left, 4 left, 5 up left
 		x += dz[op][0];
         y += dz[op][1];
         if (!in(x, y)) {

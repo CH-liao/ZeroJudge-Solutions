@@ -11,7 +11,7 @@ void BFS(int x , int y)
 {
 	queue <pair<int,int> > q;
 	q.push( {x , y} );
-	ch[x][y] = 1; //1代表走過 
+	ch[x][y] = 1; // 1 means visited
 	
 	while(! q.empty())
 	{

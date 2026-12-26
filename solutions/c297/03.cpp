@@ -1,8 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int ans = 0; //代表總分數
-int base[4] = {0, 0, 0, 0}; //初始化壘包
+int ans = 0; // Total runs
+int base[4] = {0, 0, 0, 0}; // Initialize the bases
 
 int convert(string s) {
     if (s == "1B") return 1;
@@ -14,7 +14,7 @@ int convert(string s) {
     if (s == "HR") return 4;
 }
 
-void HR() {  //全壘打情況
+void HR() {  // Handle a home run
     for (int i = 1; i <= 3; i++) {
         if (base[i] == 1) {
             ans++;
@@ -41,9 +41,9 @@ void R(int c) {
 
 int main() {
     int player = 9;
-    int times[10];                  //打擊次數
-    vector<vector<int>> op(10); //每位球員的打擊結果
-    memset(base, 0, sizeof(base));  //壘包初始值設為0
+    int times[10];                  // Number of plate appearances
+    vector<vector<int>> op(10); // Batting results for each player
+    memset(base, 0, sizeof(base));  // Set all bases to zero
 
     for (int i = 1; i <= 9; i++) {
         cin >> times[i];
@@ -52,11 +52,11 @@ int main() {
             cin >> s;
             op[i].push_back(convert(s));
         }
-    }    //輸入資料
+    }    // Read the input
 
     int out;
-    cin>> out; //最多出局數
-    int sum = 0; //計算當前出局數
+    cin>> out; // Maximum number of outs
+    int sum = 0; // Count the outs so far
 
     int p = 0;
 

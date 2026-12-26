@@ -5,7 +5,7 @@ def main():
     input = sys.stdin.read
     data = input().strip().splitlines()
     
-    # 設定高精度
+    # Set high precision
     getcontext().prec = 1000000
     
     for line in data:
@@ -13,11 +13,11 @@ def main():
         if n == 0 and m == 0:
             break
         
-        # 使用 Decimal 進行計算
+        # Use Decimal for the calculation
         n_decimal = Decimal(n)
         result = n_decimal ** m
         
-        # 輸出結果
+        # Print the result
         print(result)
 
 if __name__ == "__main__":

@@ -8,11 +8,11 @@ int main() {
     
     while (t--) {
         string s;
-        getline(cin, s); // 讀取整行輸入
+        getline(cin, s); // Read the entire line
         
-        stack<char> stk; // 用來儲存左括號
-        bool valid = true; // 用來標記括號是否正確
-        int pairCount = 0; // 計數括號對數
+        stack<char> stk; // Store opening parentheses
+        bool valid = true; // Track whether the parentheses are balanced
+        int pairCount = 0; // Count pairs of parentheses
         
         for (char c : s) {
             if (c == '(') {
@@ -28,7 +28,7 @@ int main() {
             }
         }
         
-        // 最後檢查堆疊是否為空
+        // Check that the stack is empty at the end
         if (!stk.empty()) {
             valid = false;
         }

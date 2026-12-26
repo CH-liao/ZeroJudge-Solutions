@@ -7,12 +7,12 @@ int main() {
 
     int a, b;
     
-    // 先計算 a，避免除以 0
+    // Compute a first to avoid division by zero
     if (x != y) {
         a = (n - m * y) / (x - y);
         b = m - a;
         
-        // 檢查 a 和 b 是否為非負整數
+        // Check that a and b are nonnegative integers
         if (a >= 0 && b >= 0 && (a * x + b * y == n)) {
             cout << a << " " << b;
         } else {

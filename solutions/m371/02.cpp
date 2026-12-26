@@ -2,43 +2,43 @@
 
 using namespace std;
 
-int tb[50][50]; // 表格
+int tb[50][50]; // Game board
 
 signed main() {
     int n, m;
     cin >> n >> m;
-    // 輸入資料
+    // Read the input
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> tb[i][j];
         }
     }
     int ans = 0;
-    // 重複執行匹配動作至少 n*m 次以配對所有卡牌
+    // Make at least n*m passes to find all matching pairs
     for (int _ = 0; _ < 1000; _++) {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 if (tb[i][j] == -1) continue;
-                // 嘗試往上配對
+                // Look for a match above
                 if (i > 0) {
                     int k = i-1;
                     while (k >= 0 && tb[k][j] == -1) k--;
                     if (tb[i][j] == tb[k][j]) {
-                        // 配對成功
-                        ans += tb[i][j]; // 增加分數
-                        tb[i][j] = tb[k][j] = -1; // 將兩張牌紀錄乘已匹配
-                        continue; // 匹配成功後即可忽略這張牌
+                        // Found a match
+                        ans += tb[i][j]; // Add to the score
+                        tb[i][j] = tb[k][j] = -1; // Mark both cards as matched
+                        continue; // Skip this card once it has a match
                     }
                 }
-                // 嘗試往左配對
+                // Look for a match to the left
                 if (j > 0) {
                     int k = j-1;
                     while (k >= 0 && tb[i][k] == -1) k--;
                     if (tb[i][j] == tb[i][k]) {
-                        // 配對成功
-                        ans += tb[i][j]; // 增加分數
-                        tb[i][k] = tb[i][j] = -1; // 將兩張牌紀錄乘已匹配
-                        continue; // 匹配成功後即可忽略這張牌
+                        // Found a match
+                        ans += tb[i][j]; // Add to the score
+                        tb[i][k] = tb[i][j] = -1; // Mark both cards as matched
+                        continue; // Skip this card once it has a match
                     }
                 }
             }

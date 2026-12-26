@@ -6,14 +6,14 @@ int n, m, ans = 0, mn = 1000000000, x, y;
 int main() {
     cin >> n >> m;
     int a[n][m], b[n][m]={0};
-    // 讀入地圖
+    // Read the map
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> a[i][j];
         }
     }
 
-    // 找到初始位置
+    // Find the starting position
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             if (a[i][j] < mn) {
@@ -24,7 +24,7 @@ int main() {
     }
     ans += a[x][y];
     b[x][y] = 1;
-    // 移動機器人
+    // Move the robot
     while (1) {
         int c[4] = {10000000, 10000000, 10000000, 10000000};
         int z = 0;

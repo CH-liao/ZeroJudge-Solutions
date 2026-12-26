@@ -5,7 +5,7 @@ using namespace std;
 vector<bool> sieveOfAtkin(int limit) {
   vector<bool> isPrime(limit + 1, false);
 
-  // 2 和 3 是質數
+  // 2 and 3 are prime numbers
   if (limit >= 2) {
     isPrime[2] = true;
   }

@@ -3,7 +3,7 @@ using namespace std;
 
 int n, m, h, r, c, op, ans = -1, sum = -1;
 vector<vector<char> > M(101, vector<char>(101, '0'));
-//0代表沒有東西 1 代表木樁 | 代表直線 _代表橫線 + 代表交錯 
+// 0 = empty, 1 = post, | = vertical, _ = horizontal, + = crossing
 
 void add() {
     M[r][c] = '1';

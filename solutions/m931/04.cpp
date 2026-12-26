@@ -4,13 +4,13 @@ int main()
 {
     int n;
     cin>>n;
-    int a[n],b[n],c[n];  //a是攻擊力 b是防禦力 c是綜合能力
+    int a[n],b[n],c[n];  // a is attack, b is defense and c is overall strength
     for(int i=0;i<n;i++){
         cin>>a[i]>>b[i];
         c[i]=a[i]*a[i] + b[i]*b[i];
     }
     sort(c,c+n);
-    int t; //記號
+    int t; // Index of the chosen character
     for(int i=0;i<n;i++)
         if(c[n-2] == a[i]*a[i] + b[i]*b[i]) 
             t=i;

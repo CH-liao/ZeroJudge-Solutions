@@ -8,7 +8,7 @@ vector<pair<int,int>> a(51);
 
 int f(int CP , int IV)
 {
-	int z = star / 1000; //升級次數
+	int z = star / 1000; // Number of levels gained
 	for(int i=0 ; i<z ; i++)
 	{
 		if(IV >= 0 && IV <= 29){

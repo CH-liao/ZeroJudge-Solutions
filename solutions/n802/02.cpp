@@ -8,32 +8,32 @@ int main() {
     int n, m;
     
     while (cin >> n >> m) {
-        // 讀取數組
+        // Read the array
         vector<int> array(n);
         unordered_map<int, vector<int>> positions;
         
         for (int i = 0; i < n; ++i) {
             cin >> array[i];
-            positions[array[i]].push_back(i + 1); // 存儲位置（從1開始）
+            positions[array[i]].push_back(i + 1); // Store the one-based position
         }
         
-        // 處理每個查詢
+        // Process each query
         for (int q = 0; q < m; ++q) {
             int k, v;
             cin >> k >> v;
             
-            // 查找整數 v 在數組中的位置列表
+            // Look up the positions of v in the array
             if (positions.find(v) != positions.end()) {
                 const vector<int>& pos = positions[v];
                 
-                // 如果第 k 次出現存在，則輸出其位置
+                // Print the position of the kth occurrence if it exists
                 if (k <= pos.size()) {
-                    cout << pos[k - 1] << endl; // 輸出位置（基於1的位置）
+                    cout << pos[k - 1] << endl; // Print the one-based position
                 } else {
-                    cout << "0" << endl; // 找不到第 k 次出現
+                    cout << "0" << endl; // No kth occurrence
                 }
             } else {
-                cout << "0" << endl; // 數組中找不到整數 v
+                cout << "0" << endl; // The array does not contain v
             }
         }
     }

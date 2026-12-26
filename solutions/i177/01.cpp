@@ -12,7 +12,7 @@ bool in(int x, int y) {
 }
 
 void DFS(int x, int y) {
-    stack<pair<int, int>> stk; // 顯式堆疊
+    stack<pair<int, int>> stk; // Explicit stack
     int temp = M[x][y];
     stk.push({x, y});
     M[x][y] = z;

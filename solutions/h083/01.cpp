@@ -9,7 +9,7 @@ int main() {
         cin >> str[i];
 
     sort(str.begin(), str.end());
-    set<string> strSet(str.begin(), str.end());  // 使用 set 來查找
+    set<string> strSet(str.begin(), str.end());  // Use a set for lookups
 
     for(string s : str) {
         for(int len = 1; len <= s.size() / 2; len++) {
@@ -18,7 +18,7 @@ int main() {
             if(p != q)
                 continue;
             string y = s.substr(len, s.size() - 2 * len);
-            if(strSet.find(y) != strSet.end())  // 使用 set 來查找
+            if(strSet.find(y) != strSet.end())  // Use a set for lookups
                 ans++;
         }
     }

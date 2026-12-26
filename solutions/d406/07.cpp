@@ -94,7 +94,7 @@ int main()
 			bfs1();
 		else if(S == 2)
 			bfs2();
-		//輸出處理 
+		// Format the output
 		d ++;
 		cout << "Case " << d << ":" << "\n";
 		for(int i=0 ; i<n ; i++){

@@ -16,9 +16,9 @@ int main()
         int ans = 0;
         sort(a.begin(), a.end());
         while(a.size() >= 3){
-            a.pop_back(); // 刪除最大值
-            a.pop_back(); // 刪除次大值
-            ans += a.back(); // 加上新的最大值
+            a.pop_back(); // Remove the largest value
+            a.pop_back(); // Remove the second-largest value
+            ans += a.back(); // Add the new maximum
             a.pop_back();
         }
         cout << ans << endl;

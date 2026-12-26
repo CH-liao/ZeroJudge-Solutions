@@ -2,7 +2,7 @@
 using namespace std;
 int main()
 {
-    int n,d,x1,x2,c=1,ans,s,q,t,f=0; //x1 入  x2出
+    int n,d,x1,x2,c=1,ans,s,q,t,f=0; // x1 = buy, x2 = sell
     cin>>n>>d; int a[n+1];
     for(int i=0;i<n;i++) cin>>a[i]; x1=a[0];
     for(int i=1;i<n;i++)

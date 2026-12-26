@@ -2,14 +2,14 @@
 using namespace std;
 
 int n , m , k;
-vector<pair<int,int> > bump; //即將爆炸的座標
-vector<pair<int,int> > save; //即將差炸店的座標
+vector<pair<int,int> > bump; // Coordinates for new bombs
+vector<pair<int,int> > save; // Coordinates of bombs to defuse
 	
 int main()
 {
 	cin >> n >> m >> k;
-	vector<vector<int> > MAP(n,vector<int>(m , 0)); //1代表有炸彈 
-	vector<int> r(k) , c(k) , s(k) , t(k); //當=-1代表魔王死亡 
+	vector<vector<int> > MAP(n,vector<int>(m , 0)); // 1 means there is a bomb here
+	vector<int> r(k) , c(k) , s(k) , t(k); // -1 means the demon king is dead
 	
 	for(int i=0 ; i<k ; i++)
 	{
@@ -18,12 +18,12 @@ int main()
 	}
 	
 
-	int now = k; //場上的魔王數量
+	int now = k; // Number of demon kings still on the grid
 	while(now != 0)
 	{
 		for(int i=0 ; i<k ; i++)
 		{
-			if(r[i] == -1 && c[i] == -1)  //當魔王已死亡則跳過
+			if(r[i] == -1 && c[i] == -1)  // Skip dead demon kings
 			 	continue;
 			r[i] += s[i];
 			c[i] += t[i];
@@ -31,9 +31,9 @@ int main()
 			{
 				r[i] = -1;
 				c[i] = -1;
-				now --; //又死亡一個 
+				now --; // Another demon king died
 			}
-		}		//處理移動
+		}		// Process moves
 		 
 		for(int i=0 ; i<k ; i++)
 		{
@@ -41,13 +41,13 @@ int main()
 				continue;
 			if(MAP[r[i]][c[i]] == 1)
 			{
-				now --; //又死亡一個
+				now --; // Another demon king died
 				save.push_back(make_pair(r[i],c[i])); 
 				r[i] = -1;
 				c[i] = -1;
 				
 			}
-			else //沒踩到炸彈 
+			else // Did not step on a bomb
 			{
 				bump.push_back(make_pair(r[i] , c[i]));
 			} 

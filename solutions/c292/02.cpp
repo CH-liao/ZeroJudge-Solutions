@@ -6,13 +6,13 @@ int main()
 	const int dx[] = {0, -1, 0, 1};
 	const int dy[] = {-1, 0, 1, 0};
 	
-	int n , dir;  //dire為方向
+	int n , dir;  // dir stores the direction
 	cin >> n >> dir;
 	vector <vector<int> > a(n , vector<int>(n));
 	for(int i=0 ; i<n ; i++)
 		for(int j=0 ; j<n ; j++)	
 			cin >> a[i][j];
-	//0代表左 、1代表上 、2代表右 、3代表下 
+	// 0 means left, 1 up, 2 right and 3 down
 	
 	int x = n/2 , y = n/2;
 	cout << a[x][y];

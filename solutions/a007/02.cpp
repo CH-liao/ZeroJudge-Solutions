@@ -24,14 +24,14 @@ int main() {
             for (int i:v){
                 if (n % i == 0){
                     flag = false;
-                    cout << "非質數\n";
+                    cout << "\351\235\236\350\263\252\346\225\270\n";
                     break;
                 }
             }
-            if (flag) cout << "質數\n";
+            if (flag) cout << "\350\263\252\346\225\270\n";
         }else{
-            if (a[n]) cout << "非質數\n";
-            else cout << "質數\n";
+            if (a[n]) cout << "\351\235\236\350\263\252\346\225\270\n";
+            else cout << "\350\263\252\346\225\270\n";
         }
     }
     return 0;

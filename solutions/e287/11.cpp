@@ -7,17 +7,17 @@ int main() {
     cin >> n >> m;
     int a[n][m], b[n][m];
 
-    // 初始化 b 陣列為 0
+    // Initialize array b to zero
     memset(b, 0, sizeof(b));
 
-    // 讀入地圖
+    // Read the map
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> a[i][j];
         }
     }
 
-    // 找到初始位置
+    // Find the starting position
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             if (a[i][j] < mn) {
@@ -30,7 +30,7 @@ int main() {
     ans += a[x][y];
     b[x][y] = 1;
 
-    // 移動機器人
+    // Move the robot
     while (true) {
         int c[4] = {10000000, 10000000, 10000000, 10000000};
         int z = 0;

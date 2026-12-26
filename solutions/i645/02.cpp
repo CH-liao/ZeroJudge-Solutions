@@ -7,7 +7,7 @@ vector <bool> visits(15);
 
 void DFS(int id, int par) {
     if (id == M) {
-        for (int i = 0; i < M; i++) // 輸出時僅輸出 `M` 個字元，避免多餘的內容
+        for (int i = 0; i < M; i++) // Print exactly `M` characters to avoid extra output
             cout << b[i];
         cout << "\n";
         return;
@@ -17,7 +17,7 @@ void DFS(int id, int par) {
         if (!visits[i]) {
             visits[i] = true;
             b[id] = a[i];
-            DFS(id + 1, i + 1); // 修正遞迴，使用 `i + 1` 來避免重複選取   <-- 已修正
+            DFS(id + 1, i + 1); // Fixed the recursive call to use `i + 1` so each item is selected at most once
             visits[i] = false;
         }   
     }

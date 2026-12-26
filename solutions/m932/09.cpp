@@ -1,10 +1,10 @@
 #include <bits/stdc++.h>
 using namespace std;
-int m,n,k,ans=0;   //0右上(x-1,y) 1右邊(x,y+1) 2右下(x+1,y+1) 3左下(x+1,y) 4左邊(x,y-1) 5左上(x-1,y-1)
-char a[20][20],b[100];  //a是主蜂巢  //b是經過的蜂巢
-int c[100];  //c是指令
+int m,n,k,ans=0;   // 0 up right (x-1,y), 1 right (x,y+1), 2 down right (x+1,y+1), 3 down left (x+1,y), 4 left (x,y-1), 5 up left (x-1,y-1)
+char a[20][20],b[100];  // a stores the hive  //b records the cells visited
+int c[100];  // c stores the commands
 void f(){
-    int x=m-1,y=0;  //代表目前的位置
+    int x=m-1,y=0;  // Current position
     for(int i=0;i<k;i++){
         switch (c[i]){
             case 0:                              //m=2 n=4 k=5
@@ -41,10 +41,10 @@ void f(){
 void kind(){
     char d[k];
     for(int i=0;i<k;i++)
-            d[i]=b[i];      //複製陣列
+            d[i]=b[i];      // Copy the array
 
     for(int i=0;i<k;i++){
-        int r=0;  //紀錄次數
+        int r=0;  // Track the count
         for(int j=0;j<k;j++){
             if(d[j]==b[i]){
                 r=1;
@@ -60,9 +60,9 @@ int main(){
     for(int i=0;i<m;i++){
         for(int j=0;j<n;j++)
             cin>>a[i][j];
-    }                       //輸入蜂巢形狀
+    }                       // Read the hive layout
     for(int i=0;i<k;i++)
-        cin>>c[i];          //輸入指令
+        cin>>c[i];          // Read the commands
     f();
     for(int i=0;i<k+1;i++)
         cout<<b[i];

@@ -26,11 +26,11 @@ signed main() {
         g[b].push_back(a);
     }
 
-    // 第一次 DFS，找到距離 0 最遠的節點
+    // First DFS: find the node farthest from 0
     dfs(0, -1, 0);
-    // 重置最大深度
+    // Reset the maximum depth
     md = -1;
-    // 第二次 DFS，找到從 mi 出發最遠的距離
+    // Second DFS: find the greatest distance from mi
     dfs(mi, -1, 0);
     cout << md << '\n';
 }

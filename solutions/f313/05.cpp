@@ -12,7 +12,7 @@ int main()
             cin >> city[i][j];
     
     while(m--){
-        int data[r][c]; //遷移人數
+        int data[r][c]; // Migration counts
         
         for(int i=0 ; i<r ; i++){
             for(int j=0 ; j<c ; j++){
@@ -21,7 +21,7 @@ int main()
                 else
                     data[i][j] = city[i][j] / k;
             }   
-        }       //紀錄遷移人數
+        }       // Record migration counts
         
         for(int i=0 ; i<r ; i++){
             for(int j=0 ; j<c ; j++){

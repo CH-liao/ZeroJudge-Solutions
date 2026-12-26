@@ -3,7 +3,7 @@ using namespace std;
 int R,C,M;
 int date[10][10],tem[10][10];
 
-void left(){  //逆時針旋轉90度
+void left(){  // Rotate 90 degrees counterclockwise
     for(int i=0;i<R;i++){
         for(int j=0;j<C;j++)
             tem[i][j]=date[i][j];
@@ -15,7 +15,7 @@ void left(){  //逆時針旋轉90度
     }
 }
 
-void flip(){  //翻轉180度
+void flip(){  // Flip the matrix upside down
     for(int i=0;i<R;i++){
         for(int j=0;j<C;j++)
         tem[i][j]=date[i][j];
@@ -32,16 +32,16 @@ int main()
     for(int i=0;i<R;i++){
         for(int j=0;j<C;j++)
             cin>>date[i][j];
-    }           //輸入矩陣資料
+    }           // Read the matrix
     
     int op[M];
     for(int i=0;i<M;i++)
-        cin>>op[i];  //輸入操作
+        cin>>op[i];  // Read the operations
     
     for(int i=(M-1);i>=0;i--){
-        if(op[i]==0)  //0為旋轉
+        if(op[i]==0)  // 0 means rotate
             left();
-        else          //1為翻轉
+        else          // 1 means flip
             flip();
     }
     

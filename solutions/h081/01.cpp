@@ -3,7 +3,7 @@ using namespace std;
 
 int main()
 {                     
-	int n = 0, D = 0, have = 0, sold = 0, ans = 0; //have當下持有的股票, sold上次賣出價格
+	int n = 0, D = 0, have = 0, sold = 0, ans = 0; // have = purchase price of the stock held, sold = last sale price
 	cin >> n >> D;
 	int* a = new int[n+1];
 
@@ -14,13 +14,13 @@ int main()
 
 	for (int i = 2; i <= n; i++)
 	{
-		if (have > 0 and a[i] >= have + D) //持有股票
+		if (have > 0 and a[i] >= have + D) // Holding stock
 		{
 				ans += a[i] - have;
 				sold = a[i];
-				have = 0; //賣出所以當下不持有股票(即=0)
+				have = 0; // After selling, set have to 0 to mark that no stock is held
 		}
-		else if (have == 0 and a[i] <= sold - D) //不持有股票
+		else if (have == 0 and a[i] <= sold - D) // No stock held
 		{
 			have = a[i];
 			sold = 0;

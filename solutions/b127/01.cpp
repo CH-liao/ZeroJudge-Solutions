@@ -5,7 +5,7 @@ using namespace std;
 int main(int argc, char** argv) {
 
 int n;
-int a[46]={1,1}; //因為 n<=45 從 0~45 共 46 個 
+int a[46]={1,1}; // Indices 0 through 45 need 46 entries because n <= 45
 
 for(int i=2;i<46;i++)
 a[i]=a[i-2]+a[i-1];

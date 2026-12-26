@@ -8,7 +8,7 @@ int main()
     vector<int> a(n);
     set<int> zero_indices;
     
-    // 初始化陣列並找到所有的零索引
+    // Initialize the array and record the indices of all zeros
     for(int i = 0; i < n; i++) {
         cin >> a[i];
         if(a[i] == 0) {
@@ -22,7 +22,7 @@ int main()
             int x;
             cin >> x;
             if(!zero_indices.empty()) {
-                // 找到最小的零索引
+                // Find the first zero in the array
                 int idx = *zero_indices.begin();
                 zero_indices.erase(zero_indices.begin());
                 a[idx] = x;

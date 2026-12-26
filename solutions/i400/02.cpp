@@ -24,13 +24,13 @@ int main(){
         }
 		
         t = "";
-        for(char c : dq) t += c; // 把 t 更新
+        for(char c : dq) t += c; // Update t
 
-        if(one % 2 == 1) { // 翻轉字串
+        if(one % 2 == 1) { // Reverse the string
             if(m % 2){
 	        string f = t.substr(0, m/2); 
                 string s = t.substr(m/2+1, m/2);
-	        string mid = t.substr(m/2, 1); // 奇數要特別處理中間
+	        string mid = t.substr(m/2, 1); // Handle the middle character separately for odd lengths
 	        t = s + mid + f;
 	    } else {
 	        string f = t.substr(0, m/2);

@@ -5,30 +5,30 @@ using namespace std;
 int main() {
     io;
     int n;
-    while (cin >> n) { // 多筆輸入，每次先讀取 n
-        vector<vector<int>> M(n, vector<int>(n)); // 定義矩陣 M
+    while (cin >> n) { // Read n at the start of each test case
+        vector<vector<int>> M(n, vector<int>(n)); // Define matrix M
         for (int i = 0; i < n; ++i)
             for (int j = 0; j < n; ++j)
                 cin >> M[i][j];
 
-        int ans = INT_MIN; // 儲存最大子矩陣和
+        int ans = INT_MIN; // Store the maximum submatrix sum
         for (int top = 0; top < n; ++top) {
-            vector<int> temp(n, 0); // 暫存區域的列和
+            vector<int> temp(n, 0); // Column sums for the current region
             for (int bot = top; bot < n; ++bot) {
                 for (int col = 0; col < n; ++col)
-                    temp[col] += M[bot][col]; // 累加上下邊界之間的列和
+                    temp[col] += M[bot][col]; // Add up each column between the top and bottom rows
 
-                // 使用 Kadane's Algorithm 計算最大和
-                int sum = 0, mx = INT_MIN; // 暫存 sum 和 Kadane's 最大值 mx
+                // Use Kadane's algorithm to find the maximum sum
+                int sum = 0, mx = INT_MIN; // Track the running sum and the best sum so far
                 for (int i = 0; i < n; ++i) {
-                    sum = max(temp[i], sum + temp[i]); // 更新 sum
-                    mx = max(mx, sum); // 更新 mx
+                    sum = max(temp[i], sum + temp[i]); // Update sum
+                    mx = max(mx, sum); // Update mx
                 }
-                ans = max(ans, mx); // 更新最大和 ans
+                ans = max(ans, mx); // Update the overall maximum
             }
         }
 
-        cout << ans << "\n"; // 輸出每筆測試資料的結果
+        cout << ans << "\n"; // Print the result for this test case
     }
     return 0;
 }

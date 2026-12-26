@@ -5,12 +5,12 @@ int main(){
     cin.tie(0);cout.tie(0);
 
     int r,c,n;
-    int col[55]={0};//紀錄目前各column的最右端
+    int col[55]={0};// Track the rightmost occupied column in each row
 
     cin>>r>>c>>n;
     int ept=r*c;//empty
     int i,k;
-    int l=0;//剩下的
+    int l=0;// Blocks left over
     char t;//type
     while(n--){
         cin>>t>>i;

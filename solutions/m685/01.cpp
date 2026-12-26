@@ -5,7 +5,7 @@
 #include <tuple>
 using namespace std;
 
-// 計算兩個數的最大公因數
+// Compute the greatest common divisor of two numbers
 int gcd(int a, int b) {
     return b == 0 ? a : gcd(b, a % b);
 }
@@ -19,23 +19,23 @@ int main() {
         int a, b, c;
         cin >> a >> b >> c;
         
-        // 將邊長排序
+        // Sort the side lengths
         vector<int> sides = {a, b, c};
         sort(sides.begin(), sides.end());
         
-        // 計算最大公因數
+        // Find the greatest common divisor
         int g = gcd(sides[0], gcd(sides[1], sides[2]));
         
-        // 規範化邊長
+        // Normalize the side lengths
         sides[0] /= g;
         sides[1] /= g;
         sides[2] /= g;
         
-        // 將規範化後的邊長存入集合
+        // Store the normalized side lengths in the set
         uniqueTriangles.insert(make_tuple(sides[0], sides[1], sides[2]));
     }
     
-    // 輸出集合的大小
+    // Print the size of the set
     cout << uniqueTriangles.size() << endl;
     
     return 0;

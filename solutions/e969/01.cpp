@@ -10,7 +10,7 @@ int main() {
 
     if (money < cost[start]) {
         cout << "Wayne can't eat and drink." << endl;
-        return 0;  // 直接結束程式
+        return 0;  // Exit the program immediately
     }
 
     while (money >= cost[start]) {

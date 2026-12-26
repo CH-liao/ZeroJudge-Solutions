@@ -13,51 +13,51 @@ int main()
     }
     if(a%12==1)
     {
-        cout<<"鼠"<<endl;
+        cout<<"\351\274\240"<<endl;
     }
     if(a%12==2)
     {
-        cout<<"牛"<<endl;
+        cout<<"\347\211\233"<<endl;
     }
         if(a%12==3)
     {
-        cout<<"虎"<<endl;
+        cout<<"\350\231\216"<<endl;
     }
         if(a%12==4)
     {
-        cout<<"兔"<<endl;
+        cout<<"\345\205\224"<<endl;
     }
         if(a%12==5)
     {
-        cout<<"龍"<<endl;
+        cout<<"\351\276\215"<<endl;
     }
         if(a%12==6)
     {
-        cout<<"蛇"<<endl;
+        cout<<"\350\233\207"<<endl;
     }
         if(a%12==7)
     {
-        cout<<"馬"<<endl;
+        cout<<"\351\246\254"<<endl;
     }
         if(a%12==8)
     {
-        cout<<"羊"<<endl;
+        cout<<"\347\276\212"<<endl;
     }
         if(a%12==9)
     {
-        cout<<"猴"<<endl;
+        cout<<"\347\214\264"<<endl;
     }
         if(a%12==10)
     {
-        cout<<"雞"<<endl;
+        cout<<"\351\233\236"<<endl;
     }
         if(a%12==11)
     {
-        cout<<"狗"<<endl;
+        cout<<"\347\213\227"<<endl;
     }
         if(a%12==0)
     {
-        cout<<"豬"<<endl;
+        cout<<"\350\261\254"<<endl;
     }
   }
 }

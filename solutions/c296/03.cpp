@@ -11,14 +11,14 @@ int main() {
     int now = 0;
 
     while (k--) {
-        now = (now + m - 1) % n; // 計算當前炸彈爆炸的位置
-        a.erase(a.begin() + now); // 刪除該位置的人
-        n--; // 更新陣列大小
-        if (now == n) { // 如果 now 超過範圍，調整到下一個位置
+        now = (now + m - 1) % n; // Find the position where the bomb goes off
+        a.erase(a.begin() + now); // Remove the person at that position
+        n--; // Update the array size
+        if (now == n) { // Wrap around if now is out of bounds
             now = 0;
         }
     }
 
-    cout << a[now] << endl; // 輸出幸運者
+    cout << a[now] << endl; // Print the lucky survivor
     return 0;
 }

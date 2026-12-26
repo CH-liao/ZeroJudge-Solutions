@@ -5,7 +5,7 @@ int main()
 {
 	int n;
 	cin >> n;
-	//即一個M、三個A兩個R、一個G、一I和一T。
+	// One M, three As, two Rs, one G, one I, and one T.
 	while(n --)
 	{
 		int m = 0 , a = 0 , r = 0 , g = 0 , i1 = 0 , t = 0;

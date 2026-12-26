@@ -9,7 +9,7 @@ int main()
     for(int i=0;i<N;i++){
         for(int j=0;j<M;j++)
             cin>>a[i][j];
-    }  //輸入值
+    }  // Read the values
     int s=0;
     for(int i=0;i<N;i++){
         int mx=0;

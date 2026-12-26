@@ -2,11 +2,11 @@
 using namespace std;
 
 int main() {
-    // 定義字母排列
+    // Define the letter orderings
     string num_to_alpha = "mjqhofawcpnsexdkvgtzblryui";
     string alpha_to_num = "uzrmatifxopnhwvbslekycqjgd";
 
-    // 建立映射表
+    // Build the lookup tables
     unordered_map<char, int> alpha_to_num_map;
     unordered_map<int, char> num_to_alpha_map;
     
@@ -15,10 +15,10 @@ int main() {
         num_to_alpha_map[i + 1] = num_to_alpha[i];
     }
 
-    // 讀取輸入
+    // Read the input
     int n;
     cin >> n;
-    cin.ignore(); // 忽略換行符
+    cin.ignore(); // Skip the newline
 
     for (int i = 0; i < n; ++i) {
         string line;
@@ -28,12 +28,12 @@ int main() {
         int m;
         ss >> m;
 
-        // 判斷是數字還是字母
+        // Check whether the input contains numbers or letters
         string first_token;
         ss >> first_token;
 
         if (isdigit(first_token[0])) {
-            // 處理數字 -> 英文字母
+            // Convert numbers to letters
             vector<int> numbers(m);
             numbers[0] = stoi(first_token);
             for (int j = 1; j < m; ++j) {
@@ -45,7 +45,7 @@ int main() {
             }
             cout << endl;
         } else {
-            // 處理英文字母 -> 數字總和
+            // Sum the values of the letters
             vector<char> letters(m);
             letters[0] = first_token[0];
             for (int j = 1; j < m; ++j) {

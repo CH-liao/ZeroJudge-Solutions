@@ -8,12 +8,12 @@ int main() {
     for(int i = 0; i < n; i++)
         cin >> a[i];
 
-    // 將卡牌按絕對值大小排序
+    // Sort the cards by absolute value
     sort(a.begin(), a.end(), [](int x, int y) {
         return abs(x) > abs(y);
     });
 
-    // 優先將負數轉正
+    // Turn negative values positive first
     for(int i = 0; i < n && k > 0; i++) {
         if(a[i] < 0) {
             a[i] = -a[i];
@@ -21,13 +21,13 @@ int main() {
         }
     }
 
-    // 如果還有剩餘次數，將絕對值最小的卡牌再改變一次正負號
+    // If a move remains, flip the sign of the card with the smallest absolute value
     if(k % 2 == 1) {
         auto min_it = min_element(a.begin(), a.end());
         *min_it = -*min_it;
     }
 
-    // 計算總和
+    // Compute the sum
     int sum = accumulate(a.begin(), a.end(), 0);
     cout << sum;
 

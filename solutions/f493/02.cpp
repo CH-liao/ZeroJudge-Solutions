@@ -58,7 +58,7 @@ int main() {
     }
 
     if (water_count == 0) {
-        min_area = 0; // 如果沒有找到任何水漥，最小面積設為0
+        min_area = 0; // Set the minimum area to 0 if there are no puddles
     }
 
     cout << max_area << " " << min_area << " " << water_count << endl;

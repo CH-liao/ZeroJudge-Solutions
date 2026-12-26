@@ -8,7 +8,7 @@ int main()
     
     int n,max=INT_MIN;
     cin>>n;
-    int a[n],b[n];          //a是起點 b是終點
+    int a[n],b[n];          // a stores the starts and b stores the ends
     for(int i=0;i<n;i++){
         cin>>a[i]>>b[i];
         if(max < b[i]) max=b[i];

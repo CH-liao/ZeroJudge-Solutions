@@ -1,8 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-vector <pair<int,int> > bump; //把1變成0 
-vector <pair<int,int> > save; //把0變成1 
+vector <pair<int,int> > bump; // Change 1 to 0
+vector <pair<int,int> > save; // Change 0 to 1
 
 int main()
 {
@@ -20,7 +20,7 @@ int main()
 		MAP[ r[i] ][ c[i] ] = 1;
 	}
 		
-	int dead = 0; //紀錄死亡數量 
+	int dead = 0; // Count deaths
 		
 	while(dead != k){
 		for(int i=0 ; i<k ; i++){
