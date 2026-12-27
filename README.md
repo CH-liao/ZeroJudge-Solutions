@@ -1,5 +1,7 @@
 # ZeroJudge Solutions
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **753 problems solved** &middot; **1,081 solutions**
 
 C++ (1,066) &middot; Python (13) &middot; C (2)
@@ -847,3 +849,7 @@ The source files use escape sequences for non-English input and output.
 | ID | Problem | Solutions |
 | --- | --- | --- |
 | [r488](https://zerojudge.tw/ShowProblem?problemid=r488) | 1. 彗星撞擊 | [C++ 01](solutions/r488/01.cpp) &middot; [C++ 02](solutions/r488/02.cpp) |
+
+## License
+
+Distributed under the [MIT License](LICENSE).
